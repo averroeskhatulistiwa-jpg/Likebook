@@ -18,7 +18,7 @@ const themeScript = `try{var t=localStorage.getItem('lb_theme');document.documen
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" translate="no" data-theme="dark" className={`${serif.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="id" translate="no" data-scroll-behavior="smooth" data-theme="dark" className={`${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

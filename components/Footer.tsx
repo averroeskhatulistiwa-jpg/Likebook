@@ -31,7 +31,7 @@ export default function Footer() {
           </div>
           <div>
             <div className="lbl">Lainnya</div>
-            <Link href="/dashboard" style={{ display: "block" }}>Dashboard penjual</Link>
+            <Link href="/dashboard" prefetch={false} style={{ display: "block" }}>Dashboard penjual</Link>
             <span style={{ display: "block" }}>Syarat &amp; ketentuan</span>
           </div>
         </div>
