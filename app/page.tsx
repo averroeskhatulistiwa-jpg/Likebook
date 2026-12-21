@@ -28,7 +28,7 @@ export default function Home() {
         <div className="wrap pad split">
           <div style={{ display: "flex", justifyContent: "center" }}>
             <Link href={`/produk/${p.slug}`} style={{ width: 340, maxWidth: "100%", border: "2px solid var(--bg)" }}>
-              <img src={p.cover} alt={`Sampul Vol. ${p.volume}: ${p.title}, potret hitam-putih ${p.figure}`} className="cover" />
+              <img src={p.cover} alt={`Sampul Vol. ${p.volume}: ${p.title} ${p.figure}`} className="cover" />
             </Link>
           </div>
           <div>

@@ -26,7 +26,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 48, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 400px", display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="card" style={{ background: "#fff" }}>
-            <img src={p.cover} alt={`Sampul Vol. ${p.volume}: ${p.title}, potret hitam-putih ${p.figure}`} className="cover" />
+            <img src={p.cover} alt={`Sampul Vol. ${p.volume}: ${p.title} ${p.figure}`} className="cover" />
           </div>
           <div id="sampel" className="grid" style={{ gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
             <div className="card" style={{ background: "#fff" }}><img src={p.cover} alt="Pratinjau sampul" className="cover" /></div>
