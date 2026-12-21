@@ -1,20 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getOrders, getWaitlist, type Order } from "./store";
+import {
+  getCustomCoupons, getEmails, getEvents, getOrders, getSettings, getSubscribers, getWaitlist,
+  defaultSettings, type Coupon, type EmailDraft, type LbEvent, type Order, type Settings, type Subscriber,
+} from "./store";
 
-// Membaca data demo dari browser dan ikut berubah saat ada pesanan baru.
-export function useStoreData() {
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [waitlist, setWaitlist] = useState<string[]>([]);
-  const [ready, setReady] = useState(false);
+type Data = {
+  orders: Order[]; waitlist: string[]; subscribers: Subscriber[]; events: LbEvent[];
+  coupons: Coupon[]; emails: EmailDraft[]; settings: Settings; ready: boolean;
+};
+
+const empty: Data = { orders: [], waitlist: [], subscribers: [], events: [], coupons: [], emails: [], settings: defaultSettings, ready: false };
+
+// Membaca data demo dari browser dan ikut berubah saat ada perubahan.
+export function useStoreData(): Data {
+  const [data, setData] = useState<Data>(empty);
 
   useEffect(() => {
-    const load = () => {
-      setOrders(getOrders());
-      setWaitlist(getWaitlist());
-      setReady(true);
-    };
+    const load = () =>
+      setData({
+        orders: getOrders(), waitlist: getWaitlist(), subscribers: getSubscribers(), events: getEvents(),
+        coupons: getCustomCoupons(), emails: getEmails(), settings: getSettings(), ready: true,
+      });
     load();
     window.addEventListener("lb-store", load);
     window.addEventListener("storage", load);
@@ -24,5 +32,5 @@ export function useStoreData() {
     };
   }, []);
 
-  return { orders, waitlist, ready };
+  return data;
 }

@@ -1,6 +1,11 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 export default function Footer() {
+  const path = usePathname();
+  if (path.startsWith("/dashboard")) return null;
   return (
     <footer className="invert footer">
       <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between" }}>
@@ -26,7 +31,7 @@ export default function Footer() {
           </div>
           <div>
             <div className="lbl">Lainnya</div>
-            <Link href="/admin" style={{ display: "block" }}>Dashboard admin</Link>
+            <Link href="/dashboard" style={{ display: "block" }}>Dashboard penjual</Link>
             <span style={{ display: "block" }}>Syarat &amp; ketentuan</span>
           </div>
         </div>

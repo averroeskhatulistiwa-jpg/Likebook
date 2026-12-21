@@ -8,11 +8,12 @@ const links = [
   { href: "/jelajahi", label: "Jelajahi" },
   { href: "/#koleksi", label: "Seri", hide: true },
   { href: "/#cara", label: "Cara beli", hide: true },
-  { href: "/tentang", label: "Tentang", hide: true },
+  { href: "/tentang", label: "Tentang" },
 ];
 
 export default function Nav() {
   const path = usePathname();
+  if (path.startsWith("/dashboard")) return null;
   return (
     <nav className="nav" aria-label="Navigasi utama">
       <div className="nav-in">

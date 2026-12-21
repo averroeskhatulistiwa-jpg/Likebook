@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { coupons, rupiah, type Product } from "@/lib/data";
+import { rupiah, type Product } from "@/lib/data";
+import { findCoupon } from "@/lib/coupons";
 
 export default function BuyBox({ product }: { product: Product }) {
   const router = useRouter();
@@ -18,9 +19,10 @@ export default function BuyBox({ product }: { product: Product }) {
   function apply() {
     const c = code.trim().toUpperCase();
     if (!c) return setMsg("Tulis kode promo dulu");
-    if (coupons[c]) {
-      setApplied({ code: c, pct: coupons[c] });
-      setMsg(`Kode ${c} dipakai: hemat ${coupons[c]}%`);
+    const pct = findCoupon(c);
+    if (pct) {
+      setApplied({ code: c, pct });
+      setMsg(`Kode ${c} dipakai: hemat ${pct}%`);
     } else {
       setApplied(null);
       setMsg("Kode promo tidak ditemukan");

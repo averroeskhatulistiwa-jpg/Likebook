@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/data";
 import BuyBox from "./BuyBox";
 import Tabs from "./Tabs";
+import TrackView from "@/components/TrackView";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -19,6 +20,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="wrap" style={{ padding: "32px 24px 88px", display: "flex", flexDirection: "column", gap: 40 }}>
+      <TrackView slug={p.slug} />
       <div style={{ fontSize: 13 }}>
         <Link href="/">Beranda</Link> / <Link href="/jelajahi">Jelajahi</Link> / Vol. {p.volume} {p.figure}
       </div>

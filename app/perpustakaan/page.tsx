@@ -9,7 +9,8 @@ import { useStoreData } from "@/lib/useStore";
 const TABS = ["Buku saya", "Riwayat pesanan", "Akun"] as const;
 
 export default function Library() {
-  const { orders, ready } = useStoreData();
+  const { orders: all, ready } = useStoreData();
+  const orders = all.filter((o) => !o.demo);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Buku saya");
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState("");

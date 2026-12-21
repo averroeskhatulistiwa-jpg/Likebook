@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { coupons, getProduct, paymentMethods, products, rupiah } from "@/lib/data";
-import { isEmail, newOrderId, saveOrder, updateOrder, type Order } from "@/lib/store";
+import { useEffect, useState } from "react";
+import { getProduct, paymentMethods, products, rupiah } from "@/lib/data";
+import { findCoupon } from "@/lib/coupons";
+import { currentSource, isEmail, newOrderId, saveOrder, track, updateOrder, type Order } from "@/lib/store";
 
 export default function Checkout() {
   const params = useSearchParams();
   const product = getProduct(params.get("p") ?? "") ?? products[0];
   const version = product.versions.find((v) => v.id === params.get("v")) ?? product.versions[0];
   const code = (params.get("kode") ?? "").toUpperCase();
-  const pct = coupons[code] ?? 0;
+  const [pct, setPct] = useState(0);
+  useEffect(() => setPct(findCoupon(code)), [code]);
   const discount = Math.round((version.price * pct) / 100);
   const total = version.price - discount;
 
@@ -39,8 +41,10 @@ export default function Checkout() {
       versionId: version.id, versionName: version.name, email: email.trim().toLowerCase(), name: name.trim(),
       method: methodName, subtotal: version.price, discount, total, status: "menunggu",
       createdAt: new Date().toISOString(), progress: 0,
+      coupon: pct ? code : undefined, source: sessionStorage.getItem("lb_src") ?? currentSource(),
     };
     saveOrder(o);
+    track("checkout", product.slug, o.source);
     setOrder(o);
     setStep(2);
   }
@@ -50,6 +54,7 @@ export default function Checkout() {
     setPaying(true);
     setTimeout(() => {
       updateOrder(order.id, { status: "lunas" });
+      track("paid", order.slug, order.source);
       setOrder({ ...order, status: "lunas" });
       setPaying(false);
       setStep(3);

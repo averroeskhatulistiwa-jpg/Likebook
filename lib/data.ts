@@ -98,3 +98,5 @@ export function rupiah(n: number) {
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
 }
+
+// Sumber pengunjung: tambahkan ?ref=instagram di link bio supaya tercatat di Analitik.
