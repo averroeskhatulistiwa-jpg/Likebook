@@ -17,6 +17,7 @@ export default function Footer() {
             <div className="lbl">Toko</div>
             <Link href="/jelajahi" style={{ display: "block" }}>Jelajahi</Link>
             <Link href="/perpustakaan" style={{ display: "block" }}>Perpustakaanku</Link>
+            <Link href="/tentang" style={{ display: "block" }}>Tentang kami</Link>
           </div>
           <div>
             <div className="lbl">Bantuan</div>

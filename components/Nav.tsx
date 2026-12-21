@@ -8,7 +8,7 @@ const links = [
   { href: "/jelajahi", label: "Jelajahi" },
   { href: "/#koleksi", label: "Seri", hide: true },
   { href: "/#cara", label: "Cara beli", hide: true },
-  { href: "/#tentang", label: "Tentang", hide: true },
+  { href: "/tentang", label: "Tentang", hide: true },
 ];
 
 export default function Nav() {

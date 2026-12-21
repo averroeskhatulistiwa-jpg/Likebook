@@ -144,3 +144,68 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   .hero { padding: 72px 0; }
   .pad { padding-top: 56px; padding-bottom: 56px; }
 }
+
+/* ===== Gerak & animasi (halus, hormati "kurangi gerakan") ===== */
+html { scroll-behavior: smooth; }
+.scroll-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--kuning); transform-origin: 0 50%; transform: scaleX(0); z-index: 50; pointer-events: none; }
+
+.js [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js [data-reveal="left"] { transform: translateX(-48px); }
+.js [data-reveal="right"] { transform: translateX(48px); }
+.js [data-reveal="zoom"] { transform: scale(.88); }
+.js [data-reveal="pop"] { transform: scale(.4) rotate(-8deg); transition-timing-function: cubic-bezier(.34,1.56,.64,1); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+[data-speed] { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+
+.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Klik terasa "membal" */
+.btn, .pill, .theme-btn, .nav-cta, .nav-links a { transition: transform .18s ease, filter .18s ease, background-color .2s ease, color .2s ease; }
+.btn:active, .pill:active, .theme-btn:active, .nav-cta:active { transform: scale(.96); }
+.lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+.lift:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 8px 8px 0 var(--fg); }
+body, .card, .section, .nav { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+
+/* Marquee (pita topik bergerak) */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; gap: 10px; width: max-content; animation: marquee var(--t, 40s) linear infinite; }
+.marquee-track.rev { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.topic { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--fg); border-radius: 999px; padding: 6px 14px 6px 8px; font-size: 13px; white-space: nowrap; }
+.topic i { width: 18px; height: 18px; display: inline-block; border: 2px solid var(--ink); }
+
+/* Stiker melayang di hero Tentang */
+.sticker { position: absolute; border: 2px solid var(--ink); color: var(--ink); font-weight: 500; font-size: 13px; padding: 10px 14px; border-radius: 14px; animation: bob 6s ease-in-out infinite; animation-delay: var(--bd, 0s); white-space: nowrap; }
+@keyframes bob { 0%,100% { translate: 0 0; rotate: var(--r, -6deg); } 50% { translate: 0 -14px; rotate: calc(var(--r, -6deg) * -1); } }
+
+/* Lintasan siklus belajar */
+.loop-dot { offset-path: path("M 120 20 H 680 A 100 100 0 0 1 680 220 H 120 A 100 100 0 0 1 120 20 Z"); animation: loop 9s linear infinite; }
+@keyframes loop { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+/* Gelembung bicara */
+.bubble { display: inline-block; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 10px 18px; font-weight: 500; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.bento > * { grid-column: span 6; }
+@media (min-width: 860px) {
+  .b-4 { grid-column: span 4 !important; } .b-2 { grid-column: span 2 !important; } .b-3 { grid-column: span 3 !important; }
+}
+.faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px; font-weight: 500; }
+.faq-item summary::after { content: "+"; font-size: 22px; line-height: 1; transition: transform .3s ease; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p { margin: 0; padding: 0 20px 18px; font-size: 14px; animation: pageIn .4s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .sticker, .loop-dot, .page-in { animation: none; }
+  [data-speed] { transform: none; }
+}
+.loop-list { display: none; }
+@media (max-width: 720px) {
+  .sticker { display: none; }
+  .loop-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; font-size: 13px; text-align: left; }
+  .loop-list span { border: 2px solid var(--fg); border-radius: 12px; padding: 8px 10px; }
+}

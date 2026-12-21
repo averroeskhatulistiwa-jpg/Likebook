@@ -12,10 +12,10 @@ export default function Home() {
       {/* Hero */}
       <section className="section">
         <div className="wrap hero">
-          <div className="lbl">Seri e-book biografi aplikatif</div>
-          <h1 className="ys">Belajar dari mereka yang mengubah dunia</h1>
-          <p>Satu tokoh, satu pola pikir, satu aksi nyata. Baca kisahnya, pahami cara berpikirnya, lalu praktikkan di hidupmu sendiri.</p>
-          <div className="hero-actions">
+          <div className="lbl" data-reveal="">Seri e-book biografi aplikatif</div>
+          <h1 className="ys" data-reveal="" style={{ ["--d" as string]: ".1s" }}>Belajar dari mereka yang mengubah dunia</h1>
+          <p data-reveal="" style={{ ["--d" as string]: ".2s" }}>Satu tokoh, satu pola pikir, satu aksi nyata. Baca kisahnya, pahami cara berpikirnya, lalu praktikkan di hidupmu sendiri.</p>
+          <div className="hero-actions" data-reveal="" style={{ ["--d" as string]: ".3s" }}>
             <Link href={`/produk/${p.slug}`} className="btn btn-primary">Baca Vol. 01</Link>
             <HeroSearch />
           </div>
@@ -26,13 +26,13 @@ export default function Home() {
       {/* Produk unggulan */}
       <section className="section invert">
         <div className="wrap pad split">
-          <div style={{ display: "flex", justifyContent: "center" }}>
+          <div style={{ display: "flex", justifyContent: "center" }} data-reveal="left">
             <Link href={`/produk/${p.slug}`} style={{ width: 340, maxWidth: "100%", border: "2px solid var(--bg)" }}>
               <img src={p.cover} alt={`Sampul Vol. ${p.volume}: ${p.title} ${p.figure}`} className="cover" />
             </Link>
           </div>
           <div>
-            <span className="chip">Rilis pertama</span>
+            <span className="chip" data-reveal="">Rilis pertama</span>
             <h2 className="ys" style={{ fontSize: "clamp(32px,4vw,48px)", lineHeight: 1.1, marginTop: 14 }}>
               {p.title}: {p.subtitle}
             </h2>
@@ -56,9 +56,9 @@ export default function Home() {
         <div className="wrap pad" style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: 40, alignItems: "center" }}>
           <div>
             <div className="lbl">Cara beli</div>
-            <h2 className="ys" style={{ fontSize: "clamp(32px,4vw,52px)", marginTop: 12 }}>Dari penasaran jadi bertumbuh</h2>
+            <h2 className="ys" data-reveal="" style={{ fontSize: "clamp(32px,4vw,52px)", marginTop: 12 }}>Dari penasaran jadi bertumbuh</h2>
           </div>
-          <div className="steps bg-kuning" style={{ width: "100%", maxWidth: 1000 }}>
+          <div data-reveal="zoom" className="steps bg-kuning" style={{ width: "100%", maxWidth: 1000 }}>
             {[["1", "Pilih tokoh", "Jelajahi seri"], ["2", "Bayar", "QRIS, e-wallet, VA"], ["3", "Terima link", "Langsung ke email"], ["4", "Baca & praktik", "Bagian aksi"], ["↺", "Ulangi", "Tokoh berikutnya"]].map(([n, t, s]) => (
               <div key={t}><b>{n}</b><div style={{ fontWeight: 500 }}>{t}</div><div style={{ fontSize: 13 }}>{s}</div></div>
             ))}
@@ -77,7 +77,7 @@ export default function Home() {
             <Link href="/jelajahi" className="btn">Lihat semua →</Link>
           </div>
           <div className="grid grid-4">
-            <Link href={`/produk/${p.slug}`} className="card" style={{ textDecoration: "none" }}>
+            <Link href={`/produk/${p.slug}`} className="card lift" data-reveal="" style={{ textDecoration: "none" }}>
               <img src={p.cover} alt={`Sampul Vol. ${p.volume}`} className="cover" />
               <div style={{ padding: 16, borderTop: "2px solid var(--fg)" }}>
                 <div className="ys" style={{ fontSize: 20 }}>{p.figure}</div>
@@ -86,7 +86,7 @@ export default function Home() {
               </div>
             </Link>
             {comingSoon.slice(0, 3).map((c) => (
-              <div key={c.no} className="card dashed">
+              <div key={c.no} className="card dashed lift" data-reveal="" style={{ ["--d" as string]: `${Number(c.no) * 0.08}s` }}>
                 <div className="tile-no ys" style={{ background: c.color, color: "#111111" }}>{c.no}</div>
                 <div style={{ padding: 16, borderTop: "2px dashed var(--fg)" }}>
                   <div className="ys" style={{ fontSize: 20 }}>[Tokoh Vol. {c.no}]</div>
@@ -102,14 +102,15 @@ export default function Home() {
       <section id="tentang" className="section">
         <div className="wrap pad">
           <div className="lbl">Kenapa likebook</div>
-          <h2 className="ys" style={{ fontSize: "clamp(32px,4vw,48px)", marginTop: 12, maxWidth: 760 }}>Biografi yang bisa langsung kamu pakai</h2>
+          <h2 className="ys" data-reveal="" style={{ fontSize: "clamp(32px,4vw,48px)", marginTop: 12, maxWidth: 760 }}>Biografi yang bisa langsung kamu pakai</h2>
+          <Link href="/tentang" className="btn" style={{ marginTop: 16 }}>Kenalan lebih jauh →</Link>
           <div className="grid grid-3" style={{ marginTop: 32 }}>
             {[
               ["bg-pink", "Aplikatif, bukan sekadar cerita", "Tiap volume ditutup dengan bagian aksi: langkah kecil yang bisa kamu coba minggu ini.", "50%"],
               ["bg-tosca", "Visual & ringan dibaca", "Tata letak gaya majalah, foto pilihan, dan teks pendek. Cocok dibaca di HP sambil jalan.", "12px"],
               ["bg-oranye", "Fakta sudah dicek", "Setiap klaim penting punya sumber. Kamu belajar dari kisah nyata, bukan mitos.", "4px"],
             ].map(([bg, t, d, r]) => (
-              <div key={t} className={`card ${bg}`} style={{ padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
+              <div key={t} data-reveal="" className={`card lift ${bg}`} style={{ padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ width: 52, height: 52, background: "#111111", borderRadius: r }} aria-hidden="true" />
                 <h3 className="ys" style={{ fontSize: 26 }}>{t}</h3>
                 <p style={{ margin: 0, fontSize: 15 }}>{d}</p>
