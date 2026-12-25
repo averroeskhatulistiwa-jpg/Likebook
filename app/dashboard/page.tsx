@@ -43,7 +43,7 @@ export default function DashHome() {
   if (!ready) return null;
   return (
     <>
-      <Head title={`${greet} 👋`} sub="Ringkasan toko likebook kamu hari ini.">
+      <Head title={`${greet}`} sub="Ringkasan toko likebook kamu hari ini.">
         <Link href="/dashboard/penjualan" className="btn">Lihat penjualan</Link>
       </Head>
 
@@ -55,7 +55,7 @@ export default function DashHome() {
         <Kpi label="Konversi 30 hari" value={`${conv}%`} sub={`${views30} kunjungan produk`} />
       </div>
 
-      <Panel title="Pendapatan 30 hari terakhir" action={<Link href="/dashboard/analitik" style={{ fontSize: 13 }}>Analitik lengkap →</Link>}>
+      <Panel title="Pendapatan 30 hari terakhir" action={<Link href="/dashboard/analitik" className="link">Analitik lengkap <span className="arr">→</span></Link>}>
         <BarChart data={series(p, 30)} format={rupiah} label="Grafik pendapatan per hari selama 30 hari terakhir" />
       </Panel>
 
@@ -72,7 +72,7 @@ export default function DashHome() {
             </div>
           ) : <p style={{ margin: 0, fontSize: 14 }}>Belum ada aktivitas.</p>}
         </Panel>
-        <Panel title={`Menuju jualan beneran · ${done}/${STEPS.length}`}>
+        <Panel title={`Menuju jualan sungguhan: ${done} dari ${STEPS.length}`}>
           <div className="hbar-track" style={{ marginTop: 0, marginBottom: 8 }}><div className="hbar-fill" style={{ width: `${(done / STEPS.length) * 100}%` }} /></div>
           {STEPS.map(([k, t, s]) => (
             <label key={k} className="check-row" style={{ cursor: "pointer" }}>

@@ -1,4 +1,10 @@
-// Dipasang ulang tiap pindah halaman, jadi tiap halaman masuk dengan animasi halus.
+import { ViewTransition } from "react";
+
+// Dipasang ulang tiap pindah halaman: halaman lama memudar, halaman baru naik halus.
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="page-in">{children}</div>;
+  return (
+    <ViewTransition enter="page-in" exit="page-out" default="none">
+      <div>{children}</div>
+    </ViewTransition>
+  );
 }

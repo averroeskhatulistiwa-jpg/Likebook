@@ -40,7 +40,7 @@ export default function DashSettings() {
           <button className="btn btn-primary">Simpan</button>
         </form>
         <p style={{ fontSize: 12, margin: "10px 0 0" }}>Isi sesuai tarif Midtrans/Xendit yang kamu pakai. Dipakai untuk menghitung saldo bersih.</p>
-        {msg && <p className="ok" style={{ display: "inline-block" }}>{msg}</p>}
+        {msg && <p className="ok">{msg}</p>}
       </Panel>
 
       <Panel title="Data contoh">

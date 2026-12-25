@@ -90,7 +90,7 @@ export default function DashSales() {
           <aside className="drawer" role="dialog" aria-label={`Detail pesanan ${open.id}`}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="lbl">Pesanan {open.id}</span>
-              <button className="btn" style={{ minHeight: 36, padding: "0 12px" }} onClick={() => setOpen(null)} aria-label="Tutup">✕</button>
+              <button className="btn" style={{ minHeight: 36, padding: "0 12px" }} onClick={() => setOpen(null)} aria-label="Tutup">Tutup</button>
             </div>
             <h2 className="ys" style={{ fontSize: 30, margin: "16px 0 4px" }}>{rupiah(open.total)}</h2>
             <Badge tone={open.status === "lunas" ? "ok" : "wait"}>{open.status}</Badge>

@@ -3,52 +3,40 @@
 import { useState } from "react";
 import type { Product } from "@/lib/data";
 
-const TABS = ["Daftar isi", "Deskripsi", "Ulasan", "FAQ"] as const;
+const TABS = ["Daftar isi", "Tentang buku", "Ulasan", "Tanya jawab"] as const;
 
 export default function Tabs({ product }: { product: Product }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Daftar isi");
 
   return (
-    <section id="faq" className="card">
-      <div role="tablist" style={{ display: "flex", gap: 4, padding: "0 12px", borderBottom: "2px solid var(--fg)", flexWrap: "wrap" }}>
+    <section id="faq" style={{ scrollMarginTop: 90 }}>
+      <div role="tablist" className="tabs">
         {TABS.map((t) => (
-          <button
-            key={t}
-            role="tab"
-            aria-selected={tab === t}
-            onClick={() => setTab(t)}
-            style={{
-              background: "none", border: 0, cursor: "pointer", padding: "14px 8px", fontSize: 14,
-              fontWeight: tab === t ? 500 : 400, borderBottom: `3px solid ${tab === t ? "#FFC83D" : "transparent"}`,
-            }}
-          >
-            {t}
-          </button>
+          <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls="isi-tab" onClick={() => setTab(t)}>{t}</button>
         ))}
       </div>
-      <div style={{ padding: 20 }}>
+      <div key={tab} role="tabpanel" id="isi-tab" aria-labelledby={`tab-${tab}`} className="tabpanel">
         {tab === "Daftar isi" && (
-          <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px,1fr))", gap: 12 }}>
+          <ol className="toc">
             {product.toc.map((c) => (
-              <div
-                key={c.name}
-                className={c.highlight === "klimaks" ? "bg-kuning" : c.highlight === "aksi" ? "bg-tosca" : ""}
-                style={{ display: "flex", justifyContent: "space-between", gap: 12, border: "2px solid var(--fg)", borderRadius: 12, padding: "14px 16px" }}
-              >
-                <span className="ys" style={{ fontSize: 18 }}>{c.name}</span>
+              <li key={c.name}>
+                <span className="ys">{c.name}</span>
+                <span className="dots" aria-hidden="true" />
                 <span style={{ fontSize: 13, whiteSpace: "nowrap" }}>hal. {c.pages}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+        {tab === "Tentang buku" && product.description.map((d) => <p key={d} className="lead" style={{ marginTop: 0 }}>{d}</p>)}
+        {tab === "Ulasan" && <p className="lead" style={{ margin: 0 }}>Belum ada ulasan. Ulasan pembeli akan tampil di sini setelah buku dirilis.</p>}
+        {tab === "Tanya jawab" && (
+          <dl style={{ margin: 0 }}>
+            {product.faq.map((f) => (
+              <div key={f.q} style={{ padding: "18px 0", borderBottom: "1px solid var(--line)" }}>
+                <dt className="ys" style={{ fontSize: 23 }}>{f.q}</dt><dd style={{ margin: "6px 0 0", maxWidth: "60ch" }}>{f.a}</dd>
               </div>
             ))}
-          </div>
-        )}
-        {tab === "Deskripsi" && product.description.map((d) => <p key={d} style={{ maxWidth: 760 }}>{d}</p>)}
-        {tab === "Ulasan" && <p>Belum ada ulasan. Ulasan pembeli akan tampil di sini setelah rilis.</p>}
-        {tab === "FAQ" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {product.faq.map((f) => (
-              <div key={f.q}><b style={{ fontWeight: 500 }}>{f.q}</b><br />{f.a}</div>
-            ))}
-          </div>
+          </dl>
         )}
       </div>
     </section>

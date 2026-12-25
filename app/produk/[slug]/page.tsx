@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/data";
+import { figures } from "@/lib/figures";
 import BuyBox from "./BuyBox";
 import Tabs from "./Tabs";
+import Cover from "@/components/Cover";
+import Split from "@/components/Split";
 import TrackView from "@/components/TrackView";
 
 export function generateStaticParams() {
@@ -11,55 +14,39 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProduct((await params).slug);
-  return { title: p ? `${p.title} — likebook` : "Produk — likebook" };
+  return { title: p ? `${p.title}: ${p.figure} | likebook` : "Buku | likebook" };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProduct((await params).slug);
   if (!p) notFound();
+  const kilas = figures.find((f) => f.product === p.slug);
 
   return (
-    <div className="wrap" style={{ padding: "32px 24px 88px", display: "flex", flexDirection: "column", gap: 40 }}>
+    <div className="wrap" style={{ paddingTop: "calc(var(--nav-h) + 28px)", paddingBottom: "clamp(88px, 10vw, 160px)", display: "grid", gap: "clamp(64px, 8vw, 130px)" }}>
       <TrackView slug={p.slug} />
-      <div style={{ fontSize: 13 }}>
-        <Link href="/">Beranda</Link> / <Link href="/jelajahi">Jelajahi</Link> / Vol. {p.volume} {p.figure}
-      </div>
-
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 48, alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 400px", display: "flex", flexDirection: "column", gap: 16 }}>
-          <div className="card" style={{ background: "#fff" }}>
-            <img src={p.cover} alt={`Sampul Vol. ${p.volume}: ${p.title} ${p.figure}`} className="cover" />
-          </div>
-          <div id="sampel" className="grid" style={{ gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
-            <div className="card" style={{ background: "#fff" }}><img src={p.cover} alt="Pratinjau sampul" className="cover" /></div>
-            {[["Prolog", "bg-pink"], ["Babak 1", "bg-tosca"], ["Aksi", "bg-kuning"]].map(([t, c]) => (
-              <div key={t} className={`card ${c}`} style={{ aspectRatio: "4/5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, textAlign: "center" }}>
-                Hal. {t}
-              </div>
-            ))}
-          </div>
+      <div className="pcols" data-tilt-area="">
+        <div className="pcover">
+          <div className="pstage"><Cover product={p} /></div>
         </div>
 
-        <div style={{ flex: "1 1 400px", display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            <span className="chip chip-fill">Vol. {p.volume}</span>
-            <span className="chip">{p.category}</span>
-            <span className="chip">Bisnis</span>
-          </div>
-          <h1 className="ys" style={{ fontSize: "clamp(34px,4vw,48px)", lineHeight: 1.08 }}>
-            {p.title}: {p.subtitle}
-          </h1>
-          <p style={{ margin: 0, fontSize: 15 }}>{p.description[0]}</p>
+        <div style={{ display: "grid", gap: 26, justifyItems: "start" }}>
+          <nav className="crumbs" aria-label="Lokasi halaman">
+            <Link href="/">Beranda</Link><span>/</span><Link href="/jelajahi">Koleksi</Link><span>/</span><span>Vol. {p.volume}</span>
+          </nav>
+          <Split as="h1" className="ys h-xl" text={p.title} />
+          <p className="ys h-md" style={{ margin: 0 }} data-reveal="">{p.subtitle}</p>
+          <p className="lead" style={{ margin: 0 }} data-reveal="">{p.description[0]}</p>
           <BuyBox product={p} />
-          <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px,1fr))", gap: 8, fontSize: 12 }}>
-            {["Akses langsung setelah bayar", "Link dikirim ke email", "Bisa unduh ulang kapan saja", "QRIS · e-wallet · VA"].map((t) => (
-              <div key={t} style={{ border: "2px solid var(--fg)", borderRadius: 12, padding: "8px 10px" }}>✓ {t}</div>
+          {kilas && <Link href={`/kilas/${kilas.slug}`} className="link">Kenalan dulu lewat kilas gratis <span className="arr">→</span></Link>}
+          <ul className="toc" style={{ width: "100%", borderTop: "1px solid var(--line)" }}>
+            {["Langsung bisa dibaca setelah bayar", "Tautan juga dikirim ke email", "Bisa diunduh ulang kapan saja", "Bayar dengan QRIS, dompet digital, atau transfer bank"].map((t) => (
+              <li key={t} style={{ borderBottom: "1px solid var(--line)", fontSize: 14 }}><span className="ok" style={{ padding: 0, fontWeight: 400 }}>{t}</span></li>
             ))}
-          </div>
+          </ul>
+          <div style={{ width: "100%", marginTop: 32 }}><Tabs product={p} /></div>
         </div>
       </div>
-
-      <Tabs product={p} />
     </div>
   );
 }

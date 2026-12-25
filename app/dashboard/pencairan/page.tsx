@@ -18,7 +18,7 @@ export default function DashPayouts() {
       <Head title="Pencairan" sub="Berapa uang yang benar-benar masuk ke rekeningmu.">
         <Link href="/dashboard/pengaturan" className="btn">Atur biaya</Link>
       </Head>
-      <div className="card bg-kuning" style={{ padding: "12px 16px", fontSize: 13, borderColor: "var(--ink)" }}>
+      <div className="dash-note">
         Mode demo: angka di bawah hitungan dari pesanan lunas. Setelah Midtrans/Xendit tersambung, saldo & jadwal pencairan asli diambil dari sana.
       </div>
       <div className="kpis">

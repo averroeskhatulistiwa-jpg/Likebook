@@ -18,14 +18,14 @@ export default function BuyBox({ product }: { product: Product }) {
 
   function apply() {
     const c = code.trim().toUpperCase();
-    if (!c) return setMsg("Tulis kode promo dulu");
+    if (!c) return setMsg("Tulis kode promo dulu.");
     const pct = findCoupon(c);
     if (pct) {
       setApplied({ code: c, pct });
-      setMsg(`Kode ${c} dipakai: hemat ${pct}%`);
+      setMsg(`Kode ${c} dipakai: hemat ${pct}%.`);
     } else {
       setApplied(null);
-      setMsg("Kode promo tidak ditemukan");
+      setMsg("Kode promo tidak ditemukan.");
     }
   }
 
@@ -36,42 +36,28 @@ export default function BuyBox({ product }: { product: Product }) {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <div className="card">
-        <div className="lbl" style={{ padding: "12px 14px", borderBottom: "2px solid var(--fg)" }}>Pilih versi</div>
-        {product.versions.map((x) => {
-          const on = x.id === ver;
-          return (
-            <button
-              key={x.id}
-              type="button"
-              onClick={() => setVer(x.id)}
-              aria-pressed={on}
-              style={{
-                width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12,
-                padding: "14px 16px", border: 0, borderBottom: "2px solid var(--fg)", cursor: "pointer", textAlign: "left",
-                background: on ? "var(--fg)" : "var(--bg)", color: on ? "var(--bg)" : "var(--fg)",
-              }}
-            >
-              <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span style={{ width: 18, height: 18, borderRadius: "50%", border: "2px solid currentColor", background: on ? "#FFC83D" : "transparent", flex: "none" }} />
-                <span><span style={{ fontWeight: 500 }}>{x.name}</span><br /><span style={{ fontSize: 13 }}>{x.desc}</span></span>
-              </span>
-              <span>{rupiah(x.price)}</span>
-            </button>
-          );
-        })}
-        <div style={{ display: "flex", gap: 8, padding: "12px 14px", alignItems: "center", flexWrap: "wrap" }}>
-          <label htmlFor="promo" style={{ fontSize: 13 }}>Kode promo</label>
-          <input id="promo" className="input" style={{ flex: 1, minHeight: 42, minWidth: 140 }} placeholder="LIKEBOOK10" value={code} onChange={(e) => setCode(e.target.value)} />
-          <button type="button" className="btn" style={{ minHeight: 42 }} onClick={apply}>Pakai</button>
-        </div>
-        {msg && <div style={{ padding: "0 14px 12px" }}><span className={applied ? "ok" : "err"} role="status">{msg}</span></div>}
+    <div style={{ display: "grid", gap: 14, width: "100%" }}>
+      <span className="lbl" id="pilih-versi">Pilih versi</span>
+      <div role="group" aria-labelledby="pilih-versi" style={{ display: "grid", gap: 10 }}>
+        {product.versions.map((x) => (
+          <button key={x.id} type="button" className="opt" onClick={() => setVer(x.id)} aria-pressed={x.id === ver}>
+            <span style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <span className="dot" />
+              <span><span style={{ fontWeight: 500 }}>{x.name}</span><br /><span style={{ fontSize: 13 }}>{x.desc}</span></span>
+            </span>
+            <span style={{ whiteSpace: "nowrap" }}>{rupiah(x.price)}</span>
+          </button>
+        ))}
       </div>
-      <button type="button" className="btn btn-primary btn-block" onClick={buy}>
-        Beli sekarang · {rupiah(total)}{discount > 0 && <s style={{ fontWeight: 400, marginLeft: 6 }}>{rupiah(v.price)}</s>}
+      <div style={{ display: "flex", gap: 8 }}>
+        <label htmlFor="promo" className="sr">Kode promo</label>
+        <input id="promo" className="input" placeholder="Kode promo, misalnya LIKEBOOK10" value={code} onChange={(e) => setCode(e.target.value)} />
+        <button type="button" className="btn" onClick={apply}>Pakai</button>
+      </div>
+      {msg && <span className={applied ? "ok" : "err"} role="status">{msg}</span>}
+      <button type="button" className="btn btn-primary btn-block" style={{ minHeight: 60, fontSize: 15 }} onClick={buy}>
+        <span>Beli sekarang, {rupiah(total)}</span>{discount > 0 && <s style={{ fontWeight: 400 }}>{rupiah(v.price)}</s>}
       </button>
-      <a href="#sampel" className="btn btn-block">Baca sampel gratis (10 halaman)</a>
     </div>
   );
 }

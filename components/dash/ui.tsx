@@ -7,8 +7,8 @@ export function Head({ title, sub, children }: { title: string; sub?: string; ch
   return (
     <div className="dash-head">
       <div>
-        <h1 className="ys" style={{ fontSize: "clamp(28px,3vw,40px)" }}>{title}</h1>
-        {sub && <p style={{ margin: "4px 0 0", fontSize: 13 }}>{sub}</p>}
+        <h1 className="ys" style={{ fontSize: "clamp(32px, 3.6vw, 56px)", lineHeight: 1.05, letterSpacing: "-.015em" }}>{title}</h1>
+        {sub && <p className="muted" style={{ margin: "10px 0 0", fontSize: 14 }}>{sub}</p>}
       </div>
       {children && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>{children}</div>}
     </div>
@@ -67,7 +67,8 @@ export function BarChart({ data, format, height = 200, label }: { data: Point[];
             const bh = d.value ? Math.max(3, (d.value / max) * (H - 8)) : 0;
             return (
               <g key={i}>
-                <rect x={i * bw + gap / 2} y={H - bh} width={Math.max(1, bw - gap)} height={bh} rx={Math.min(4, bw / 3)}
+                <rect x={i * bw + gap / 2} y={H - bh} width={Math.max(1, bw - gap)} height={bh} rx={Math.min(3, bw / 3)}
+                  style={{ animationDelay: `${(i / data.length) * 0.5}s` }}
                   className={`bar ${hover === i ? "on" : ""} ${hover !== null && hover !== i ? "dim" : ""}`} />
                 <rect x={i * bw} y={0} width={bw} height={H} fill="transparent"
                   onMouseEnter={() => setHover(i)} onClick={() => setHover(i)} />
@@ -106,7 +107,7 @@ export function HBars({ rows, format }: { rows: { label: string; value: number; 
         <div key={r.label} className="hbar" title={`${r.label}: ${format(r.value)}`}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13 }}>
             <span>{r.label}</span>
-            <span><b style={{ fontWeight: 500 }}>{format(r.value)}</b>{r.note ? ` · ${r.note}` : ""}</span>
+            <span><b style={{ fontWeight: 500 }}>{format(r.value)}</b>{r.note ? `, ${r.note}` : ""}</span>
           </div>
           <div className="hbar-track"><div className="hbar-fill" style={{ width: `${(r.value / max) * 100}%` }} /></div>
         </div>
@@ -119,10 +120,10 @@ export function Panel({ title, action, children }: { title: string; action?: Rea
   return (
     <section className="card panel">
       <div className="panel-head">
-        <h2 className="ys" style={{ fontSize: 22 }}>{title}</h2>
+        <h2 className="ys" style={{ fontSize: 23 }}>{title}</h2>
         {action}
       </div>
-      <div style={{ padding: 20 }}>{children}</div>
+      <div style={{ padding: 22 }}>{children}</div>
     </section>
   );
 }

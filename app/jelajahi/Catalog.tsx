@@ -1,115 +1,124 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useState, ViewTransition } from "react";
+import Icon from "@/components/Icon";
+import FigureCard from "@/components/FigureCard";
+import Split from "@/components/Split";
 import { categories, comingSoon, products, rupiah } from "@/lib/data";
+import { figures } from "@/lib/figures";
 import { addWaitlist, isEmail } from "@/lib/store";
 
-export default function Catalog() {
-  const params = useSearchParams();
-  const [q, setQ] = useState(params.get("q") ?? "");
+export default function Catalog({ initialQ }: { initialQ: string }) {
+  const [q, setQ] = useState(initialQ);
   const [cat, setCat] = useState("Semua");
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [remind, setRemind] = useState<string | null>(null);
   const [email, setEmail] = useState("");
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const query = q.trim().toLowerCase();
+  const has = (...t: string[]) => !query || t.join(" ").toLowerCase().includes(query);
   const list = useMemo(
-    () =>
-      products.filter(
-        (p) =>
-          (cat === "Semua" || p.category === cat) &&
-          (!query || [p.title, p.subtitle, p.figure, p.category].join(" ").toLowerCase().includes(query)),
-      ),
-    [cat, query],
+    () => products.filter((p) => (cat === "Semua" || p.category === cat) && has(p.title, p.subtitle, p.figure, p.category)),
+    [cat, query], // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const soon = onlyAvailable
-    ? []
-    : comingSoon.filter((c) => (cat === "Semua" || c.field === cat) && (!query || c.field.toLowerCase().includes(query)));
+  const soon = onlyAvailable ? [] : comingSoon.filter((c) => (cat === "Semua" || c.field === cat) && has(c.field));
+  const free = figures.filter((f) => (cat === "Semua" || f.field === cat) && has(f.name, f.field, f.hook, f.mindset.title));
+  const nothing = !list.length && !soon.length && !free.length;
 
   return (
     <>
-      <header className="section invert">
-        <div className="wrap" style={{ padding: "56px 24px 40px", display: "flex", flexDirection: "column", gap: 20 }}>
-          <div className="lbl">Jelajahi</div>
-          <h1 className="ys" style={{ fontSize: "clamp(38px,5vw,64px)", lineHeight: 1.05 }}>Pilih tokoh yang ingin kamu pelajari</h1>
-          <label className="search" style={{ maxWidth: 720, borderColor: "var(--bg)" }}>
+      <header className="wrap page-head" style={{ display: "grid", gap: "clamp(28px, 4vw, 56px)" }}>
+        <Split as="h1" className="ys h-xl" text="Pilih tokoh yang ingin kamu pelajari" />
+        <div style={{ display: "grid", gap: 24 }} data-reveal="">
+          <label className="search" style={{ maxWidth: 720 }}>
+            <span style={{ width: 20, height: 20 }}><Icon name="search" /></span>
             <span className="sr">Cari</span>
-            <input placeholder="Cari nama tokoh, topik, atau bidang…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input placeholder="Cari nama tokoh, topik, atau bidang" value={q} onChange={(e) => setQ(e.target.value)} />
           </label>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} role="group" aria-label="Kategori">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }} role="group" aria-label="Bidang">
             {categories.map((c) => (
-              <button key={c} type="button" className={`pill ${cat === c ? "on" : ""}`} aria-pressed={cat === c} onClick={() => setCat(c)}>
-                {c}
-              </button>
+              <button key={c} type="button" className={`pill ${cat === c ? "on" : ""}`} aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
             ))}
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 13, cursor: "pointer", marginLeft: 8, minHeight: 40 }}>
+              <input type="checkbox" checked={onlyAvailable} onChange={(e) => setOnlyAvailable(e.target.checked)} style={{ margin: 0 }} />
+              Hanya yang bisa dibeli
+            </label>
           </div>
         </div>
       </header>
 
-      <div className="wrap" style={{ padding: "40px 24px 88px", display: "flex", flexDirection: "column", gap: 24 }}>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
-          <span className="muted">{list.length} tersedia · {soon.length} segera hadir</span>
-          <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 14, cursor: "pointer" }}>
-            <input type="checkbox" checked={onlyAvailable} onChange={(e) => setOnlyAvailable(e.target.checked)} style={{ width: 20, height: 20, accentColor: "#FFC83D" }} />
-            Hanya yang tersedia
-          </label>
-        </div>
+      <div className="wrap" style={{ display: "grid", gap: "clamp(64px, 8vw, 130px)", paddingBottom: "clamp(88px, 12vw, 180px)" }}>
+        {nothing && (
+          <div className="empty">Belum ada tokoh yang cocok. Coba kata kunci lain, atau pilih “Semua”.</div>
+        )}
 
         {list.map((p) => (
-          <Link key={p.slug} href={`/produk/${p.slug}`} className="card" style={{ display: "flex", flexWrap: "wrap", textDecoration: "none" }}>
-            <div style={{ flex: "0 1 260px", background: "#fff" }}>
-              <img src={p.cover} alt={`Sampul Vol. ${p.volume} ${p.figure}`} className="cover" />
+          <Link key={p.slug} href={`/produk/${p.slug}`} className="card spot catrow" data-reveal="">
+            <div className="catcover">
+              <ViewTransition name={`sampul-${p.slug}`} share="morph" default="none">
+                <img src={p.cover} alt={`Sampul Vol. ${p.volume}, ${p.figure}`} className="cover" />
+              </ViewTransition>
             </div>
-            <div style={{ flex: "1 1 320px", padding: 24, display: "flex", flexDirection: "column", gap: 10, borderLeft: "2px solid var(--fg)" }}>
-              <div style={{ display: "flex", gap: 6 }}><span className="chip chip-fill">Unggulan</span><span className="chip">{p.category}</span></div>
-              <h2 className="ys" style={{ fontSize: 30, lineHeight: 1.15 }}>{p.title}: {p.subtitle}</h2>
-              <p style={{ margin: 0, fontSize: 14 }}>{p.blurb}</p>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "auto" }}>
+            <div style={{ padding: "clamp(24px, 4vw, 60px)", display: "flex", flexDirection: "column", gap: 18 }}>
+              <span className="muted">Vol. {p.volume}, {p.category}</span>
+              <h2 className="ys h-lg">{p.title}</h2>
+              <p style={{ margin: 0, maxWidth: "50ch" }}>{p.subtitle}. {p.blurb}</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "space-between", alignItems: "end", marginTop: "auto", paddingTop: 24 }}>
                 <span className="price-tag">mulai {rupiah(Math.min(...p.versions.map((v) => v.price)))}</span>
-                <span className="muted">{p.pages} hal · {p.format}</span>
+                <span className="muted">{p.pages} halaman, {p.format}</span>
               </div>
             </div>
           </Link>
         ))}
 
-        {list.length === 0 && soon.length === 0 && (
-          <div className="card" style={{ padding: 32, textAlign: "center" }}>
-            Belum ada tokoh yang cocok. Coba kata kunci lain atau pilih &quot;Semua&quot;.
-          </div>
+        {soon.length > 0 && (
+          <section>
+            <h2 className="ys h-md" style={{ marginBottom: 24 }} data-reveal="">Segera hadir</h2>
+            <ol className="vols">
+              {soon.map((c) => (
+                <li key={c.no} className="soonrow" data-reveal="">
+                  <span>{c.no}</span>
+                  <span className="ys h-md">{c.field}</span>
+                  {remind === c.no ? (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        if (!isEmail(email)) return setMsg({ ok: false, text: "Email belum valid." });
+                        addWaitlist(email.trim().toLowerCase());
+                        setMsg({ ok: true, text: `Siap, kamu dikabari saat Vol. ${c.no} terbit.` });
+                        setEmail("");
+                      }}
+                      noValidate
+                      style={{ display: "grid", gap: 6, width: "min(100%, 380px)" }}
+                    >
+                      <span style={{ display: "flex", gap: 8 }}>
+                        <input className="input" style={{ minHeight: 42 }} type="email" placeholder="nama@email.com" value={email} autoFocus onChange={(e) => { setEmail(e.target.value); setMsg(null); }} aria-label="Email pengingat" />
+                        <button className="btn btn-primary" style={{ minHeight: 42 }}>Kirim</button>
+                      </span>
+                      {msg && <span className={msg.ok ? "ok" : "err"} role="status">{msg.text}</span>}
+                    </form>
+                  ) : (
+                    <button type="button" className="pill" onClick={() => { setRemind(c.no); setMsg(null); }}>Ingatkan saya</button>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
 
-        <div className="grid grid-4">
-          {soon.map((c) => (
-            <div key={c.no} className="card dashed">
-              <div className="tile-no ys" style={{ background: c.color, color: "#111111" }}>{c.no}</div>
-              <div style={{ padding: 14, borderTop: "2px dashed var(--fg)", display: "flex", flexDirection: "column", gap: 8 }}>
-                <div className="ys" style={{ fontSize: 18 }}>[Tokoh Vol. {c.no}]</div>
-                <div style={{ fontSize: 12 }}>{c.field} · Segera hadir</div>
-                {remind === c.no ? (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      if (!isEmail(email)) return setMsg("Email belum valid");
-                      addWaitlist(email.trim().toLowerCase());
-                      setMsg(`Oke, kamu dikabari saat Vol. ${c.no} rilis`);
-                      setEmail("");
-                    }}
-                    style={{ display: "flex", flexDirection: "column", gap: 6 }}
-                  >
-                    <input className="input" style={{ minHeight: 40 }} type="email" placeholder="email kamu" value={email} onChange={(e) => { setEmail(e.target.value); setMsg(""); }} aria-label="Email pengingat" />
-                    <button className="btn btn-primary" style={{ minHeight: 40 }}>Kirim</button>
-                    {msg && <span style={{ fontSize: 12 }} role="status">{msg}</span>}
-                  </form>
-                ) : (
-                  <button type="button" className="pill" onClick={() => { setRemind(c.no); setMsg(""); }}>Ingatkan saya</button>
-                )}
-              </div>
+        {free.length > 0 && !onlyAvailable && (
+          <section>
+            <div className="rail-head" style={{ marginBottom: 28 }}>
+              <h2 className="ys h-md" data-reveal="">Baca gratis dulu di Kilas Tokoh</h2>
+              <Link href="/kilas" className="link">Semua kilas <span className="arr">→</span></Link>
             </div>
-          ))}
-        </div>
+            <div className="grid grid-4">
+              {free.slice(0, 4).map((f) => <FigureCard key={f.slug} f={f} />)}
+            </div>
+          </section>
+        )}
       </div>
     </>
   );

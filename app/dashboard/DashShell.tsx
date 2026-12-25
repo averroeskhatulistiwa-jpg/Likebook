@@ -2,22 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Icon from "@/components/Icon";
 import ThemeToggle from "@/components/ThemeToggle";
 import { products } from "@/lib/data";
 import { seedSample } from "@/lib/store";
 import { useStoreData } from "@/lib/useStore";
 
 export const MENU = [
-  ["/dashboard", "⌂", "Beranda"],
-  ["/dashboard/produk", "▤", "Produk"],
-  ["/dashboard/penjualan", "Rp", "Penjualan"],
-  ["/dashboard/pelanggan", "☺", "Pelanggan"],
-  ["/dashboard/analitik", "↗", "Analitik"],
-  ["/dashboard/audiens", "✉", "Audiens"],
-  ["/dashboard/kupon", "%", "Kupon"],
-  ["/dashboard/email", "✎", "Email"],
-  ["/dashboard/pencairan", "⇣", "Pencairan"],
-  ["/dashboard/pengaturan", "⚙", "Pengaturan"],
+  ["/dashboard", "home", "Beranda"],
+  ["/dashboard/produk", "book", "Produk"],
+  ["/dashboard/penjualan", "receipt", "Penjualan"],
+  ["/dashboard/pelanggan", "users", "Pelanggan"],
+  ["/dashboard/analitik", "chart", "Analitik"],
+  ["/dashboard/audiens", "megaphone", "Audiens"],
+  ["/dashboard/kupon", "ticket", "Kupon"],
+  ["/dashboard/email", "mail", "Email"],
+  ["/dashboard/pencairan", "wallet", "Pencairan"],
+  ["/dashboard/pengaturan", "gear", "Pengaturan"],
 ] as const;
 
 export default function DashShell({ children }: { children: React.ReactNode }) {
@@ -31,23 +32,23 @@ export default function DashShell({ children }: { children: React.ReactNode }) {
         <nav className="dash-nav" aria-label="Menu dashboard">
           {MENU.map(([href, icon, label]) => (
             <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>
-              <i aria-hidden="true">{icon}</i>{label}
+              <Icon name={icon} />{label}
             </Link>
           ))}
         </nav>
-        <div className="dash-side-foot" style={{ marginTop: "auto", padding: "18px 22px 0", display: "grid", gap: 10, justifyItems: "start" }}>
+        <div className="dash-side-foot">
+          <Link href="/" className="link">Lihat toko</Link>
           <ThemeToggle />
-          <Link href="/" style={{ fontSize: 13 }}>← Lihat toko</Link>
         </div>
       </aside>
       <div className="dash-main">
         {ready && orders.length === 0 && (
-          <div className="card bg-kuning" style={{ padding: "14px 18px", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between", borderColor: "var(--ink)" }}>
-            <span style={{ fontSize: 14 }}>Belum ada penjualan. Mau coba dashboard pakai data contoh 90 hari? Bisa dihapus kapan saja di Pengaturan.</span>
-            <button className="btn" style={{ borderColor: "var(--ink)", color: "var(--ink)", minHeight: 40 }} onClick={() => seedSample(products[0])}>Isi data contoh</button>
+          <div className="card" style={{ padding: "18px 22px", display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
+            <span style={{ fontSize: 14, maxWidth: "62ch" }}>Belum ada penjualan. Mau mencoba dashboard dengan data contoh 90 hari? Data contoh bisa dihapus kapan saja di Pengaturan.</span>
+            <button className="btn btn-primary" onClick={() => seedSample(products[0])}>Isi data contoh</button>
           </div>
         )}
-        {children}
+        <div key={path} className="dash-page">{children}</div>
       </div>
     </div>
   );

@@ -31,7 +31,7 @@ export default function DashEmail() {
   return (
     <>
       <Head title="Email" sub="Tulis kabar rilis atau promo untuk audiensmu." />
-      <div className="card bg-kuning" style={{ padding: "12px 16px", fontSize: 13, borderColor: "var(--ink)" }}>
+      <div className="dash-note">
         Mode demo: email belum benar-benar terkirim. Tombol kirim aktif setelah layanan email (Resend) disambungkan.
       </div>
       <div className="two">
@@ -57,7 +57,7 @@ export default function DashEmail() {
           </form>
         </Panel>
         <Panel title="Pratinjau">
-          <div style={{ background: "#fff", color: "#111", borderRadius: 14, padding: 20, fontSize: 14, minHeight: 240 }}>
+          <div style={{ background: "#fff", color: "#111", borderRadius: 4, border: "1px solid var(--line)", padding: 28, fontSize: 14, minHeight: 280 }}>
             <div style={{ fontSize: 12, opacity: 0.7 }}>Dari: likebook</div>
             <div className="ys" style={{ fontSize: 22, margin: "8px 0 12px" }}>{subject || "Judul email"}</div>
             <div style={{ whiteSpace: "pre-wrap" }}>{body.replaceAll("{nama}", "Rizky")}</div>
