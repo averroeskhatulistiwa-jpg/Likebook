@@ -1,0 +1,12 @@
+/* Times New Roman berlisensi, jadi berkasnya tidak kita sebar. Perangkat yang punya font aslinya
+   (Windows, Mac, iPhone) memakai itu; sisanya memakai Tinos, font bebas berukuran huruf sama persis. */
+@font-face { font-family: "Times Buku"; font-weight: 400; font-display: swap;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), url("./font/tinos-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Times Buku"; font-weight: 700; font-display: swap;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), url("./font/tinos-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Times Buku"; font-weight: 400; font-style: italic; font-display: swap;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), url("./font/tinos-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Times Buku"; font-weight: 700; font-style: italic; font-display: swap;
+  src: local("Times New Roman Bold Italic"), local("TimesNewRomanPS-BoldItalicMT"), url("./font/tinos-latin-700-italic.woff2") format("woff2"); }
+
+.bk { --judul: var(--font-judul-buku), Baskerville, Georgia, serif; --teks: "Times Buku", "Times New Roman", Times, serif; --akrilik: #f28c1e; }
