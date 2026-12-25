@@ -1,13 +1,14 @@
-/* Rak buku. Warna latar & teks ikut tema toko (--bg, --fg). */
-.rak { --garis-rak: color-mix(in srgb, var(--fg) 20%, transparent); --redup-rak: color-mix(in srgb, var(--fg) 68%, var(--bg));
-  position: relative; max-width: 1180px; margin: 0 auto; padding: 36px 24px 90px; font-family: var(--teks); font-size: 18px; line-height: 1.45; }
+/* Rak buku. Warna & font ikut toko; font e-book hanya dipakai di layar baca. */
+.rak { --akrilik: #f28c1e; --judul: var(--font-serif), Georgia, serif; --teks: var(--font-mono), ui-monospace, monospace; --garis-rak: color-mix(in srgb, var(--fg) 20%, transparent); --redup-rak: color-mix(in srgb, var(--fg) 68%, var(--bg));
+  position: relative; max-width: 1180px; margin: 0 auto; padding: 36px 24px 90px; font-family: var(--teks); font-size: 15px; line-height: 1.55; }
 .rak button, .rak input { font: inherit; color: inherit; letter-spacing: 0; }
 .rak button { cursor: pointer; background: none; border: 0; padding: 0; }
 .rak :focus-visible { outline: 2px solid var(--akrilik); outline-offset: 3px; }
 .rak header { text-align: center; margin-bottom: 32px; }
 .rak header p { margin: 0; font-family: var(--judul); font-size: 15px; }
-.rak h1 { margin: 0; font-family: var(--judul); font-weight: 400; font-size: clamp(56px, 16vw, 116px); line-height: 1.08; letter-spacing: -.05em; }
-.rak h2 { margin: 0; font-family: var(--judul); font-weight: 700; font-size: 17px; }
+.rak h1 { margin: 0; font-family: var(--judul); font-weight: 400; font-size: clamp(56px, 16vw, 116px); line-height: 1.08; letter-spacing: -.03em; }
+.rak b { font-weight: 400; }
+.rak h2 { margin: 0; font-family: var(--judul); font-weight: 400; font-size: 19px; }
 .rak-tab { display: inline-flex; margin-top: 18px; padding: 4px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--garis-rak); }
 .rak .rak-tab button { min-height: 40px; padding: 0 18px; border-radius: 99px; font-family: var(--judul); font-size: 13px; transition: background .25s, color .25s; }
 .rak .rak-tab button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -20,7 +21,7 @@
 @keyframes rak-naik { from { opacity: 0; translate: 0 30px; } }
 .papan-atas { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .papan-atas h2 { flex: 1; }
-.papan-atas span { font-size: 16px; color: var(--redup-rak); }
+.papan-atas span { font-size: 13px; color: var(--redup-rak); }
 .papan-atas div { display: flex; margin-right: -12px; }
 .papan-atas button { width: 40px; height: 44px; display: grid; place-items: center; }
 .papan-atas button:disabled { opacity: .3; cursor: default; }
@@ -66,7 +67,7 @@
 .detail img { width: 168px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 2px 5px 5px 2px; box-shadow: 0 0 0 1px var(--garis-rak), 0 18px 34px -10px rgb(0 0 0 / .55); margin-bottom: 8px; }
 .detail h2 { font-size: 26px; line-height: 1.2; }
 .detail p { margin: 0; }
-.detail small { font-size: 15px; color: var(--redup-rak); }
+.detail small { font-size: 13px; color: var(--redup-rak); }
 .detail-maju { width: 100%; display: grid; gap: 8px; margin: 4px 0; }
 .detail-maju > div { height: 5px; border-radius: 9px; background: var(--garis-rak); overflow: hidden; }
 .detail-maju i { display: block; height: 100%; border-radius: 9px; background: var(--fg); }
@@ -78,7 +79,7 @@
 .pesanan { list-style: none; margin: 0; padding: 0; text-align: left; }
 .pesanan li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--garis-rak); }
 .pesanan b { font-family: var(--judul); font-size: 16px; }
-.pesanan small { font-size: 15px; color: var(--redup-rak); }
+.pesanan small { font-size: 13px; color: var(--redup-rak); }
 .akun { max-width: 420px; display: grid; gap: 14px; }
 .akun h2 { font-size: 24px; }
 .akun p { margin: 0; }

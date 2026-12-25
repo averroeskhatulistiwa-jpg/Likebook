@@ -13,7 +13,7 @@ export const generateStaticParams = () => products.map((p) => ({ slug: p.slug })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProduct((await params).slug);
-  return { title: p ? `Baca ${p.title} — likebook` : "likebook" };
+  return { title: p ? `Baca ${p.title} | likebook` : "likebook" };
 }
 
 export default async function Page({ params }: Props) {

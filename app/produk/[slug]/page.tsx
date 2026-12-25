@@ -38,6 +38,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="ys h-md" style={{ margin: 0 }} data-reveal="">{p.subtitle}</p>
           <p className="lead" style={{ margin: 0 }} data-reveal="">{p.description[0]}</p>
           <BuyBox product={p} />
+          <Link href={`/baca/${p.slug}`} className="link">Baca Prolog gratis <span className="arr">→</span></Link>
           {kilas && <Link href={`/kilas/${kilas.slug}`} className="link">Kenalan dulu lewat kilas gratis <span className="arr">→</span></Link>}
           <ul className="toc" style={{ width: "100%", borderTop: "1px solid var(--line)" }}>
             {["Langsung bisa dibaca setelah bayar", "Tautan juga dikirim ke email", "Bisa diunduh ulang kapan saja", "Bayar dengan QRIS, dompet digital, atau transfer bank"].map((t) => (
