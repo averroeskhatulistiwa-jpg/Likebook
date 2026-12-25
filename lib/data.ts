@@ -37,9 +37,9 @@ export const products: Product[] = [
     format: "PDF",
     cover: "/cover-vol01.jpg",
     blurb:
-      "Prolog, 8 babak kisah hidup, dan bagian aksi untuk dipraktikkan. Ditulis visual, mudah dicerna, dengan klaim yang sudah dicek faktanya.",
+      "Prolog, delapan babak kisah hidup, dan Bagian Aksi untuk dipraktikkan. Visual, mudah dicerna, dan faktanya sudah dicek.",
     description: [
-      "Kenapa satu orang bisa mengubah 6 industri? E-book visual ini membedah pola pikir Steve Jobs lewat 8 babak kisah hidupnya.",
+      "Mengapa satu orang bisa mengubah enam industri? E-book visual ini membedah pola pikir Steve Jobs lewat delapan babak kisah hidupnya.",
       "Dari garasi di Los Altos sampai panggung iPhone 2007, setiap babak ditutup dengan pelajaran yang bisa langsung kamu pakai.",
       "Di akhir buku ada Bagian Aksi: langkah kecil untuk mempraktikkan pola pikir itu minggu ini juga.",
     ],
@@ -55,44 +55,44 @@ export const products: Product[] = [
       { name: "Babak 4", pages: "31–36" },
       { name: "Babak 5", pages: "37–43" },
       { name: "Babak 6", pages: "44–51" },
-      { name: "Babak 7 · Klimaks", pages: "52–62", highlight: "klimaks" },
+      { name: "Babak 7: Klimaks", pages: "52–62", highlight: "klimaks" },
       { name: "Babak 8", pages: "63–69" },
       { name: "Bagian Aksi", pages: "70–76", highlight: "aksi" },
     ],
     faq: [
       { q: "Formatnya apa?", a: "PDF, bisa dibaca di HP, tablet, dan laptop." },
-      { q: "Kapan e-book dikirim?", a: "Langsung setelah pembayaran berhasil, link dikirim ke email kamu dan muncul di Perpustakaanku." },
-      { q: "Kalau link hilang?", a: "Masuk dengan email yang sama, semua pembelian tersimpan di Perpustakaanku." },
-      { q: "Bisa refund?", a: "Produk digital tidak bisa dikembalikan setelah diunduh. Hubungi kami kalau ada kendala file." },
+      { q: "Kapan e-book dikirim?", a: "Langsung setelah pembayaran berhasil. Tautannya dikirim ke email kamu dan muncul di Perpustakaanku." },
+      { q: "Bagaimana kalau tautannya hilang?", a: "Masuk dengan email yang sama, semua pembelian tersimpan di Perpustakaanku." },
+      { q: "Apakah uang bisa kembali?", a: "Produk digital tidak bisa dikembalikan setelah diunduh. Hubungi kami kalau ada kendala file." },
     ],
   },
 ];
 
 export const comingSoon = [
-  { no: "02", field: "Bisnis", color: "#FF90E8" },
-  { no: "03", field: "Sains", color: "#FFC83D" },
-  { no: "04", field: "Seni & Desain", color: "#26C6B0" },
-  { no: "05", field: "Kepemimpinan", color: "#FF6A3D" },
-  { no: "06", field: "Teknologi", color: "#FF90E8" },
-  { no: "07", field: "Tokoh Indonesia", color: "#26C6B0" },
+  { no: "02", field: "Bisnis", color: "#0a0a0a" },
+  { no: "03", field: "Sains", color: "#e8e6e1" },
+  { no: "04", field: "Seni & Desain", color: "#5c5a55" },
+  { no: "05", field: "Kepemimpinan", color: "#cfccc4" },
+  { no: "06", field: "Teknologi", color: "#201f1e" },
+  { no: "07", field: "Tokoh Indonesia", color: "#a8a59e" },
 ];
 
 export const categories = ["Semua", "Teknologi", "Bisnis", "Sains", "Seni & Desain", "Kepemimpinan", "Tokoh Indonesia"];
 
 export const paymentMethods = [
-  { id: "qris", name: "QRIS", sub: "Semua bank & e-wallet" },
-  { id: "gopay", name: "GoPay", sub: "E-wallet" },
-  { id: "ovo", name: "OVO", sub: "E-wallet" },
-  { id: "dana", name: "DANA", sub: "E-wallet" },
-  { id: "shopeepay", name: "ShopeePay", sub: "E-wallet" },
-  { id: "va", name: "Virtual Account", sub: "BCA · BNI · Mandiri · BRI" },
+  { id: "qris", name: "QRIS", sub: "Semua bank & dompet digital" },
+  { id: "gopay", name: "GoPay", sub: "Dompet digital" },
+  { id: "ovo", name: "OVO", sub: "Dompet digital" },
+  { id: "dana", name: "DANA", sub: "Dompet digital" },
+  { id: "shopeepay", name: "ShopeePay", sub: "Dompet digital" },
+  { id: "va", name: "Virtual Account", sub: "BCA, BNI, Mandiri, BRI" },
 ];
 
 // Kode promo demo. Nanti dipindah ke database.
 export const coupons: Record<string, number> = { LIKEBOOK10: 10 };
 
 export function rupiah(n: number) {
-  return "Rp " + n.toLocaleString("id-ID");
+  return "Rp" + n.toLocaleString("id-ID");
 }
 
 export function getProduct(slug: string) {

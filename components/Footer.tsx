@@ -5,40 +5,40 @@ import Link from "next/link";
 
 export default function Footer() {
   const path = usePathname();
-  if (path.startsWith("/dashboard")) return null;
+  if (path.startsWith("/dashboard") || path.startsWith("/baca")) return null;
   return (
-    <footer className="invert footer">
-      <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between" }}>
+    <footer className="footer band">
+      <div className="wrap footer-cols">
+        <p className="ys h-md" style={{ margin: 0, maxWidth: "14em" }}>Belajar dari mereka, tumbuh bersama.</p>
         <div>
-          <div className="ys" style={{ fontSize: 36 }}>likebook</div>
-          <p style={{ margin: "8px 0 0", fontSize: 13 }}>
-            Seri e-book biografi aplikatif.
-            <br />
-            Belajar dari mereka, tumbuh bersama.
-          </p>
+          <span className="lbl">Toko</span>
+          <ul>
+            <li><Link href="/jelajahi">Koleksi</Link></li>
+            <li><Link href="/perpustakaan">Perpustakaanku</Link></li>
+            <li><Link href="/produk/think-different-steve-jobs#faq">Tanya jawab</Link></li>
+          </ul>
         </div>
-        <div style={{ display: "flex", gap: 40, flexWrap: "wrap", fontSize: 13 }}>
-          <div>
-            <div className="lbl">Toko</div>
-            <Link href="/jelajahi" style={{ display: "block" }}>Jelajahi</Link>
-            <Link href="/perpustakaan" style={{ display: "block" }}>Perpustakaanku</Link>
-            <Link href="/tentang" style={{ display: "block" }}>Tentang kami</Link>
-          </div>
-          <div>
-            <div className="lbl">Bantuan</div>
-            <Link href="/produk/think-different-steve-jobs#faq" style={{ display: "block" }}>FAQ</Link>
-            <span style={{ display: "block" }}>Kontak</span>
-          </div>
-          <div>
-            <div className="lbl">Lainnya</div>
-            <Link href="/dashboard" prefetch={false} style={{ display: "block" }}>Dashboard penjual</Link>
-            <span style={{ display: "block" }}>Syarat &amp; ketentuan</span>
-          </div>
+        <div>
+          <span className="lbl">Belajar</span>
+          <ul>
+            <li><Link href="/kilas">Kilas Tokoh</Link></li>
+            <li><Link href="/tentang">Tentang likebook</Link></li>
+            <li><Link href="/tentang#klimaks">Cara kami mengecek fakta</Link></li>
+          </ul>
+        </div>
+        <div>
+          <span className="lbl">Lainnya</span>
+          <ul>
+            <li><Link href="/kilas#kredit">Kredit foto</Link></li>
+            <li><Link href="/dashboard" prefetch={false}>Dashboard penjual</Link></li>
+          </ul>
         </div>
       </div>
-      <div className="wrap" style={{ marginTop: 32, fontSize: 12 }}>
-        © 2026 likebook.id · Sampul Vol. 01 versi sementara
+      <div className="wrap muted" style={{ marginTop: 56, display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "space-between" }}>
+        <span>© 2026 likebook.id</span>
+        <span>Sampul Vol. 01 masih versi sementara.</span>
       </div>
+      <div className="footer-word ys" aria-hidden="true" data-progress="in"><span>likebook</span></div>
     </footer>
   );
 }

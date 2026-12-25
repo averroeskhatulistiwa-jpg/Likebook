@@ -21,9 +21,9 @@ export default function DashProducts() {
         const views = events.filter((e) => e.t === "view" && e.slug === p.slug).length;
         const checkouts = events.filter((e) => e.t === "checkout" && e.slug === p.slug).length;
         return (
-          <Panel key={p.slug} title={`Vol. ${p.volume} · ${p.title}`} action={<Badge tone="ok">Terbit</Badge>}>
+          <Panel key={p.slug} title={`Vol. ${p.volume}, ${p.title}`} action={<Badge tone="ok">Terbit</Badge>}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
-              <img src={p.cover} alt="" style={{ width: 120, aspectRatio: "4/5", objectFit: "cover", border: "2px solid var(--fg)", borderRadius: 12, background: "#fff" }} />
+              <img src={p.cover} alt="" style={{ width: 150, aspectRatio: "4/5", objectFit: "cover", border: "1px solid var(--line)", borderRadius: 2, background: "#fff", alignSelf: "start" }} />
               <div style={{ flex: "1 1 420px", display: "grid", gap: 16 }}>
                 <div className="kpis">
                   {[["Kunjungan", views.toLocaleString("id-ID")], ["Mulai checkout", checkouts.toLocaleString("id-ID")], ["Terjual", pp.length.toLocaleString("id-ID")], ["Pendapatan", rupiah(sum(pp))],
@@ -66,7 +66,7 @@ export default function DashProducts() {
             <thead><tr><th>Volume</th><th>Bidang</th><th>Status</th></tr></thead>
             <tbody>
               {comingSoon.map((c) => (
-                <tr key={c.no}><td>Vol. {c.no} · [Tokoh]</td><td>{c.field}</td><td><Badge tone="wait">Segera hadir</Badge></td></tr>
+                <tr key={c.no}><td>Vol. {c.no}</td><td>{c.field}</td><td><Badge tone="wait">Segera hadir</Badge></td></tr>
               ))}
             </tbody>
           </table>

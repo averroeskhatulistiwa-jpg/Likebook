@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import DashShell from "./DashShell";
 
 export const metadata: Metadata = {
-  title: "Dashboard penjual — likebook",
+  title: "Dashboard penjual | likebook",
   robots: { index: false, follow: false },
 };
 

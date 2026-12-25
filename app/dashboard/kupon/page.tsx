@@ -53,7 +53,7 @@ export default function DashCoupons() {
           </label>
           <button className="btn btn-primary">Buat kupon</button>
         </form>
-        {msg && <p className="ok" style={{ marginTop: 12, display: "inline-block" }}>{msg}</p>}
+        {msg && <p className="ok" style={{ marginTop: 12 }}>{msg}</p>}
       </Panel>
       <Panel title={`${all.length} kupon`}>
         <div className="tbl-wrap">

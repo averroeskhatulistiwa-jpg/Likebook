@@ -1,6 +1,6 @@
 # likebook-web
 
-Website toko e-book **likebook** (seri "Belajar dari Mereka"). Desain: Versi C (latar hitam/cream, bisa ganti tema).
+Website toko e-book **likebook** (seri "Belajar dari Mereka"). Desain: monokrom (tinta #0a0a0a, kertas #f5f4f1, bisa ganti tema), judul Young Serif, teks Roboto Mono.
 
 ## Jalankan di komputer
 ```bash
@@ -11,7 +11,8 @@ npm run dev   # buka http://localhost:3000
 ## Halaman
 | URL | Isi |
 |---|---|
-| `/` | Beranda: hero, produk unggulan, cara beli, koleksi, waitlist |
+| `/` | Beranda: potret dari huruf, Kilas Tokoh, isi buku, Vol. 01, daftar volume, waitlist |
+| `/kilas` | Kilas Tokoh: bacaan gratis tiga menit (data di `lib/figures.ts`) |
 | `/jelajahi` | Katalog + cari + filter kategori + "Ingatkan saya" |
 | `/produk/think-different-steve-jobs` | Detail produk, pilih versi, kode promo, daftar isi, FAQ |
 | `/checkout` | Data pembeli → bayar (simulasi) → selesai |
