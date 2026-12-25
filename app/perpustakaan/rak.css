@@ -1,0 +1,99 @@
+/* Rak buku. Warna latar & teks ikut tema toko (--bg, --fg). */
+.rak { --garis-rak: color-mix(in srgb, var(--fg) 20%, transparent); --redup-rak: color-mix(in srgb, var(--fg) 68%, var(--bg));
+  position: relative; max-width: 1180px; margin: 0 auto; padding: 36px 24px 90px; font-family: var(--teks); font-size: 18px; line-height: 1.45; }
+.rak button, .rak input { font: inherit; color: inherit; letter-spacing: 0; }
+.rak button { cursor: pointer; background: none; border: 0; padding: 0; }
+.rak :focus-visible { outline: 2px solid var(--akrilik); outline-offset: 3px; }
+.rak header { text-align: center; margin-bottom: 32px; }
+.rak header p { margin: 0; font-family: var(--judul); font-size: 15px; }
+.rak h1 { margin: 0; font-family: var(--judul); font-weight: 400; font-size: clamp(56px, 16vw, 116px); line-height: 1.08; letter-spacing: -.05em; }
+.rak h2 { margin: 0; font-family: var(--judul); font-weight: 700; font-size: 17px; }
+.rak-tab { display: inline-flex; margin-top: 18px; padding: 4px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--garis-rak); }
+.rak .rak-tab button { min-height: 40px; padding: 0 18px; border-radius: 99px; font-family: var(--judul); font-size: 13px; transition: background .25s, color .25s; }
+.rak .rak-tab button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* Papan */
+.papan-semua { display: grid; gap: 46px 56px; }
+.papan { --t: 176px; min-width: 0; animation: rak-naik .7s cubic-bezier(.2, .7, .2, 1) both; }
+.papan:nth-child(2) { animation-delay: .1s; }
+.papan:nth-child(3) { animation-delay: .2s; }
+@keyframes rak-naik { from { opacity: 0; translate: 0 30px; } }
+.papan-atas { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.papan-atas h2 { flex: 1; }
+.papan-atas span { font-size: 16px; color: var(--redup-rak); }
+.papan-atas div { display: flex; margin-right: -12px; }
+.papan-atas button { width: 40px; height: 44px; display: grid; place-items: center; }
+.papan-atas button:disabled { opacity: .3; cursor: default; }
+.papan-badan { position: relative; margin: 0 -24px; }
+.deret { display: flex; gap: 14px; padding: 12px 24px 26px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
+.deret::-webkit-scrollbar { display: none; }
+.buku { position: relative; flex: none; height: var(--t); aspect-ratio: 4 / 5; scroll-snap-align: start; background: #fff; border-radius: 2px 4px 4px 2px; text-align: left;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 12px 20px -8px rgb(0 0 0 / .45); transition: translate .45s cubic-bezier(.34, 1.4, .64, 1), opacity .3s; }
+.rak button.buku { background: #fff; }
+.buku::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgb(0 0 0 / .22), rgb(255 255 255 / .3) 3%, transparent 7%); pointer-events: none; }
+.buku img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: inherit; }
+.buku:is(button):hover, .buku:is(button):focus-visible { translate: 0 -12px; }
+.buku.redup { opacity: .4; }
+.buku > i { position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #0c0c0c; color: #fff; }
+
+/* Bilah akrilik penahan buku, dengan dua sekrup */
+.bilah { --a: 250 146 36; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 78px; pointer-events: none; border-radius: 5px;
+  background: radial-gradient(circle at 18px 50%, #fff 1.5px, #c9c5c0 3px 6px, rgb(0 0 0 / .35) 7px, transparent 8.5px), radial-gradient(circle at calc(100% - 18px) 50%, #fff 1.5px, #c9c5c0 3px 6px, rgb(0 0 0 / .35) 7px, transparent 8.5px),
+    linear-gradient(180deg, rgb(var(--a) / .74), rgb(var(--a) / .88));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 0 0 1px rgb(var(--a) / .9), 0 10px 18px -8px rgb(0 0 0 / .4); }
+.w1 .bilah { --a: 42 148 240; }
+.w2 .bilah { --a: 46 172 104; }
+
+/* Sampul sementara untuk volume yang belum terbit */
+.nanti { padding: 14px 12px; font-family: var(--judul); overflow: hidden; color: #0c0c0c; }
+.nanti b { position: relative; z-index: 1; display: block; font-size: 15px; line-height: 1.15; }
+.nanti span { position: relative; z-index: 1; font-size: 12px; }
+.s0 { background: radial-gradient(circle at 100% 72%, #0c0c0c 34%, transparent 34.6%) #e8e4df; }
+.s1 { background: linear-gradient(#0c0c0c, #0c0c0c) 0 100% / 100% 34% no-repeat, #f2c230; }
+.s2 { background: radial-gradient(circle at 50% 100%, #f1ece4 22%, #d8452e 22.6% 40%, #f1ece4 40.6% 56%, transparent 56.6%) #d8452e; }
+.s3 { background: repeating-linear-gradient(90deg, #0c0c0c 0 6px, transparent 6px 14px) 0 100% / 100% 48% no-repeat, #fff; }
+.s4 { background: linear-gradient(135deg, transparent 50%, #1f4fd1 50.4%) #d9e2f4; }
+.s5 { background: radial-gradient(circle at 50% 64%, #d8452e 24%, transparent 24.6%) #fff; }
+
+.rak-tambah { position: sticky; z-index: 2; bottom: 24px; display: flex; align-items: center; justify-content: center; width: 168px; height: 54px; margin: 40px auto 0; border-radius: 99px; background: var(--fg); color: var(--bg); font-family: var(--judul); font-size: 15px; text-decoration: none; box-shadow: 0 0 0 5px var(--bg); transition: scale .25s; }
+.rak-tambah:hover { scale: 1.04; }
+
+/* Detail buku */
+.detail { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 460px); max-width: none; max-height: 94dvh; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: var(--bg); color: var(--fg); animation: rak-naik .42s cubic-bezier(.2, .8, .2, 1); }
+.detail::backdrop { background: rgb(0 0 0 / .55); }
+.detail-isi { position: relative; display: grid; justify-items: center; gap: 12px; padding: 34px 28px max(30px, env(safe-area-inset-bottom)); text-align: center; }
+.rak .detail-tutup { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; }
+.detail img { width: 168px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 2px 5px 5px 2px; box-shadow: 0 0 0 1px var(--garis-rak), 0 18px 34px -10px rgb(0 0 0 / .55); margin-bottom: 8px; }
+.detail h2 { font-size: 26px; line-height: 1.2; }
+.detail p { margin: 0; }
+.detail small { font-size: 15px; color: var(--redup-rak); }
+.detail-maju { width: 100%; display: grid; gap: 8px; margin: 4px 0; }
+.detail-maju > div { height: 5px; border-radius: 9px; background: var(--garis-rak); overflow: hidden; }
+.detail-maju i { display: block; height: 100%; border-radius: 9px; background: var(--fg); }
+.detail-baca, .rak .detail-isi > button:not(.detail-tutup), .rak .akun button { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 99px; font-family: var(--judul); font-size: 15px; text-decoration: none; }
+.detail-baca, .rak .akun button { background: var(--fg); color: var(--bg); }
+.rak .detail-isi > button:not(.detail-tutup) { box-shadow: inset 0 0 0 1px var(--redup-rak); }
+
+.rak-kertas { max-width: 620px; margin: 0 auto; text-align: center; }
+.pesanan { list-style: none; margin: 0; padding: 0; text-align: left; }
+.pesanan li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--garis-rak); }
+.pesanan b { font-family: var(--judul); font-size: 16px; }
+.pesanan small { font-size: 15px; color: var(--redup-rak); }
+.akun { max-width: 420px; display: grid; gap: 14px; }
+.akun h2 { font-size: 24px; }
+.akun p { margin: 0; }
+.rak .akun input { height: 52px; padding: 0 20px; border-radius: 99px; border: 1px solid var(--redup-rak); background: none; font-size: 17px; text-align: center; }
+.rak .akun input::placeholder { color: var(--redup-rak); opacity: 1; }
+
+@media (min-width: 900px) {
+  .papan-semua { grid-template-columns: 1fr 1fr; }
+  .papan { --t: 250px; }
+  .bilah { height: 108px; }
+  .nanti { padding: 20px 18px; }
+  .nanti b { font-size: 21px; }
+  .nanti span { font-size: 14px; }
+  .detail { inset: 0; margin: auto; height: fit-content; border-radius: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rak *, .rak *::before { animation: none !important; transition: none !important; }
+}
