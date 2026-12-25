@@ -1,5 +1,5 @@
 /* Rak buku. Warna & font ikut toko; font e-book hanya dipakai di layar baca. */
-.rak { --akrilik: #f28c1e; --judul: var(--font-serif), Georgia, serif; --teks: var(--font-mono), ui-monospace, monospace; --garis-rak: color-mix(in srgb, var(--fg) 20%, transparent); --redup-rak: color-mix(in srgb, var(--fg) 68%, var(--bg));
+.rak { --akrilik: #f28c1e; --judul: var(--font-serif), Georgia, serif; --teks: var(--font-teks); --garis-rak: color-mix(in srgb, var(--fg) 20%, transparent); --redup-rak: color-mix(in srgb, var(--fg) 68%, var(--bg));
   position: relative; max-width: 1180px; margin: 0 auto; padding: 36px 24px 90px; font-family: var(--teks); font-size: 15px; line-height: 1.55; }
 .rak button, .rak input { font: inherit; color: inherit; letter-spacing: 0; }
 .rak button { cursor: pointer; background: none; border: 0; padding: 0; }

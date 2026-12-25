@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const f = getFigure((await params).slug);
-  return f ? { title: `${f.name} dalam tiga menit | likebook`, description: f.hook } : { title: "Kilas Tokoh | likebook" };
+  return f ? { title: `${f.name} dalam satu menit | likebook`, description: f.hook } : { title: "Kilas Tokoh | likebook" };
 }
 
 export default async function KilasPage({ params }: Props) {
@@ -37,7 +37,7 @@ export default async function KilasPage({ params }: Props) {
           <div className="crumbs"><Link href="/kilas">Kilas Tokoh</Link> <span>/</span> <span>{f.field}</span></div>
           <Split as="h1" className="ys h-xl" text={f.name} />
           <p className="lead" data-reveal="" style={{ margin: 0, ["--d" as string]: ".35s", fontSize: "clamp(17px, 1.5vw, 22px)", maxWidth: "34ch" }}>{f.hook}</p>
-          <div className="muted" data-reveal="" style={{ ["--d" as string]: ".45s" }}>{f.years}, tiga menit baca</div>
+          <div className="muted" data-reveal="" style={{ ["--d" as string]: ".45s" }}>{f.years}, satu menit baca</div>
         </div>
       </header>
 
@@ -66,7 +66,7 @@ export default async function KilasPage({ params }: Props) {
         </section>
 
         <section className="wrap pad kcols">
-          <aside><h2 className="ys h-md" data-reveal="">Aksimu</h2><p className="muted" data-reveal="">Centang satu per satu. Tidak perlu sempurna, cukup dimulai.</p></aside>
+          <aside><h2 className="ys h-md" data-reveal="">Aksimu</h2></aside>
           <div data-reveal=""><ActionList tasks={f.actions} /></div>
         </section>
 
@@ -83,9 +83,9 @@ export default async function KilasPage({ params }: Props) {
         <div className="wrap pad feat">
           <div data-reveal="" style={{ display: "grid" }}><Cover product={p} /></div>
           <div style={{ display: "grid", gap: 24, justifyItems: "start" }}>
-            <Split className="ys h-lg" text={own ? "Tiga menit ini baru pembukanya" : "Mau cerita yang lebih utuh?"} />
+            <Split className="ys h-lg" text={own ? "Lanjut ke kisah lengkapnya" : "Mau kisah lengkap?"} />
             <p className="lead" style={{ margin: 0 }} data-reveal="">
-              {own ? `Baca kisah lengkap ${f.name} dalam ${p.pages} halaman visual, dari prolog sampai Bagian Aksi.` : `Mulai dari e-book Vol. ${p.volume} tentang ${p.figure}: ${p.pages} halaman visual, delapan babak, dan satu Bagian Aksi.`}
+              {own ? `${p.pages} halaman visual.` : `Mulai dari Vol. ${p.volume}: ${p.figure}.`}
             </p>
             <Link href={`/produk/${p.slug}`} className="btn btn-primary" data-reveal="">Lihat bukunya <span className="arr">→</span></Link>
           </div>

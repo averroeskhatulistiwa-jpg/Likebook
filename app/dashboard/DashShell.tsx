@@ -44,7 +44,7 @@ export default function DashShell({ children }: { children: React.ReactNode }) {
       <div className="dash-main">
         {ready && orders.length === 0 && (
           <div className="card" style={{ padding: "18px 22px", display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontSize: 14, maxWidth: "62ch" }}>Belum ada penjualan. Mau mencoba dashboard dengan data contoh 90 hari? Data contoh bisa dihapus kapan saja di Pengaturan.</span>
+            <span style={{ fontSize: 14, maxWidth: "62ch" }}>Belum ada penjualan. Coba dengan data contoh?</span>
             <button className="btn btn-primary" onClick={() => seedSample(products[0])}>Isi data contoh</button>
           </div>
         )}

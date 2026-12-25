@@ -82,7 +82,7 @@ export default function Checkout() {
             <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: 24 }}>
               <h1 className="ys h-lg">Data pembeli</h1>
               <label className="field">
-                Email (tautan e-book dikirim ke sini)
+                Email untuk menerima e-book
                 <input className="input" type="email" placeholder="nama@email.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!errors.email} />
                 {errors.email && <span className="err">{errors.email}</span>}
               </label>
@@ -109,7 +109,7 @@ export default function Checkout() {
               </fieldset>
               <label style={{ display: "flex", gap: 10, fontSize: 13, alignItems: "flex-start" }}>
                 <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ margin: "3px 0 0", flex: "none" }} />
-                Saya setuju dengan Syarat &amp; Ketentuan dan memahami produk digital tidak dapat dikembalikan setelah diunduh.
+                Saya setuju: e-book yang sudah diunduh tidak bisa dikembalikan.
               </label>
               {errors.agree && <span className="err">{errors.agree}</span>}
               <button className="btn btn-primary btn-block" type="submit">Bayar {rupiah(total)} dengan {methodName}</button>
@@ -124,7 +124,7 @@ export default function Checkout() {
                 <div aria-hidden="true" className="qr" />
                 <div style={{ maxWidth: 280, fontSize: 14 }}>
                   {method === "va" ? "Nomor Virtual Account akan muncul di sini." : "Kode QR / tautan pembayaran akan muncul di sini."}
-                  <br /><b style={{ fontWeight: 500 }}>Mode demo:</b> belum terhubung ke Midtrans/Xendit, jadi tekan tombol di bawah untuk mensimulasikan bayar.
+                  <br /><b style={{ fontWeight: 500 }}>Mode demo:</b> tekan tombol di bawah untuk mencoba bayar.
                 </div>
               </div>
               <button type="button" className="btn btn-primary" onClick={simulatePaid} disabled={paying}>
@@ -138,7 +138,7 @@ export default function Checkout() {
             <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
               <span className="chip chip-fill">Pembayaran berhasil</span>
               <h1 className="ys h-lg">Terima kasih, {order.name}!</h1>
-              <p style={{ margin: 0 }}>Tautan unduhan dikirim ke <b style={{ fontWeight: 500 }}>{order.email}</b> (di mode demo email belum benar-benar terkirim). E-book juga sudah ada di Perpustakaanku.</p>
+              <p style={{ margin: 0 }}>Tautan unduhan dikirim ke <b style={{ fontWeight: 500 }}>{order.email}</b> (mode demo: belum benar-benar terkirim).</p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <Link href="/perpustakaan" className="btn btn-primary">Buka Perpustakaanku</Link>
                 <Link href="/jelajahi" className="btn">Jelajahi tokoh lain</Link>

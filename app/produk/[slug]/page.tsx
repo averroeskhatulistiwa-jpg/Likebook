@@ -38,10 +38,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="ys h-md" style={{ margin: 0 }} data-reveal="">{p.subtitle}</p>
           <p className="lead" style={{ margin: 0 }} data-reveal="">{p.description[0]}</p>
           <BuyBox product={p} />
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 28px" }}>
           <Link href={`/baca/${p.slug}`} className="link">Baca Prolog gratis <span className="arr">→</span></Link>
-          {kilas && <Link href={`/kilas/${kilas.slug}`} className="link">Kenalan dulu lewat kilas gratis <span className="arr">→</span></Link>}
+          {kilas && <Link href={`/kilas/${kilas.slug}`} className="link">Baca kilasnya <span className="arr">→</span></Link>}
+          </div>
           <ul className="toc" style={{ width: "100%", borderTop: "1px solid var(--line)" }}>
-            {["Langsung bisa dibaca setelah bayar", "Tautan juga dikirim ke email", "Bisa diunduh ulang kapan saja", "Bayar dengan QRIS, dompet digital, atau transfer bank"].map((t) => (
+            {["Langsung bisa dibaca", "Bisa diunduh ulang kapan saja"].map((t) => (
               <li key={t} style={{ borderBottom: "1px solid var(--line)", fontSize: 14 }}><span className="ok" style={{ padding: 0, fontWeight: 400 }}>{t}</span></li>
             ))}
           </ul>

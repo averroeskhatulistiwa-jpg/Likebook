@@ -45,7 +45,7 @@ export default function DashAnalytics() {
   if (!ready) return null;
   return (
     <>
-      <Head title="Analitik" sub="Dari mana pembeli datang, dan berapa yang jadi beli.">
+      <Head title="Analitik" sub="Asal pembeli dan berapa yang jadi beli.">
         <RangePicker value={range} onChange={setRange} />
       </Head>
 
@@ -74,7 +74,7 @@ export default function DashAnalytics() {
             { label: "2. Mulai checkout", value: checkouts, note: pct(checkouts, views) },
             { label: "3. Bayar lunas", value: paidEv, note: pct(paidEv, checkouts) },
           ]} />
-          <p style={{ fontSize: 12, margin: "14px 0 0" }}>Kalau banyak yang berhenti di langkah 2, coba sederhanakan checkout atau beri kupon.</p>
+          <p style={{ fontSize: 12, margin: "14px 0 0" }}>Banyak berhenti di langkah 2? Coba beri kupon.</p>
         </Panel>
         <Panel title="Pendapatan per versi">
           <HBars format={rupiah} rows={byVersion} />

@@ -40,7 +40,7 @@ export default function DashSales() {
   if (!ready) return null;
   return (
     <>
-      <Head title="Penjualan" sub="Semua pesanan yang masuk. Klik baris untuk lihat detail.">
+      <Head title="Penjualan" sub="Klik baris untuk lihat detail.">
         <RangePicker value={range} onChange={setRange} />
         <button className="btn" onClick={exportCsv} disabled={!list.length}>Ekspor CSV</button>
       </Head>

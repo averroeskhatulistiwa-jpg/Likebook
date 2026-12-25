@@ -37,11 +37,11 @@ export const products: Product[] = [
     format: "PDF",
     cover: "/cover-vol01.jpg",
     blurb:
-      "Prolog, delapan babak kisah hidup, dan Bagian Aksi untuk dipraktikkan. Visual, mudah dicerna, dan faktanya sudah dicek.",
+      "Delapan babak kisah hidup dan langkah untuk mempraktikkannya.",
     description: [
-      "Mengapa satu orang bisa mengubah enam industri? E-book visual ini membedah pola pikir Steve Jobs lewat delapan babak kisah hidupnya.",
-      "Dari garasi di Los Altos sampai panggung iPhone 2007, setiap babak ditutup dengan pelajaran yang bisa langsung kamu pakai.",
-      "Di akhir buku ada Bagian Aksi: langkah kecil untuk mempraktikkan pola pikir itu minggu ini juga.",
+      "Mengapa satu orang bisa mengubah enam industri?",
+      "Dari garasi di Los Altos sampai panggung iPhone 2007.",
+      "Ditutup dengan Bagian Aksi untuk kamu praktikkan.",
     ],
     versions: [
       { id: "pdf", name: "E-book PDF", desc: "76 halaman visual", price: 49000 },
@@ -60,10 +60,10 @@ export const products: Product[] = [
       { name: "Bagian Aksi", pages: "70–76", highlight: "aksi" },
     ],
     faq: [
-      { q: "Formatnya apa?", a: "PDF, bisa dibaca di HP, tablet, dan laptop." },
-      { q: "Kapan e-book dikirim?", a: "Langsung setelah pembayaran berhasil. Tautannya dikirim ke email kamu dan muncul di Perpustakaanku." },
-      { q: "Bagaimana kalau tautannya hilang?", a: "Masuk dengan email yang sama, semua pembelian tersimpan di Perpustakaanku." },
-      { q: "Apakah uang bisa kembali?", a: "Produk digital tidak bisa dikembalikan setelah diunduh. Hubungi kami kalau ada kendala file." },
+      { q: "Formatnya apa?", a: "PDF, untuk HP, tablet, dan laptop." },
+      { q: "Kapan e-book dikirim?", a: "Langsung setelah bayar, lewat email dan Perpustakaanku." },
+      { q: "Bagaimana kalau tautannya hilang?", a: "Masuk ke Perpustakaanku dengan email yang sama." },
+      { q: "Apakah uang bisa kembali?", a: "Tidak bisa setelah diunduh. Kalau berkasnya bermasalah, hubungi kami." },
     ],
   },
 ];

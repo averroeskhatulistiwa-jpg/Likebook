@@ -30,9 +30,9 @@ export default function DashEmail() {
   if (!ready) return null;
   return (
     <>
-      <Head title="Email" sub="Tulis kabar rilis atau promo untuk audiensmu." />
+      <Head title="Email" sub="Tulis kabar untuk audiensmu." />
       <div className="dash-note">
-        Mode demo: email belum benar-benar terkirim. Tombol kirim aktif setelah layanan email (Resend) disambungkan.
+        Mode demo: email belum benar-benar terkirim.
       </div>
       <div className="two">
         <Panel title="Tulis email">

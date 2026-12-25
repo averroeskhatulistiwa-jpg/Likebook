@@ -63,6 +63,7 @@ export default function WordPortrait() {
 
     function resize() {
       const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return; // sedang disembunyikan atau pindah halaman
       W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       const ratio = 4 / 5; // foto 4:5
@@ -77,7 +78,7 @@ export default function WordPortrait() {
 
     function draw(now: number) {
       raf = 0;
-      if (!lum.length || !atlas) return;
+      if (!lum.length || !atlas?.width) return;
       const t = reduce ? 1 : Math.min(1, (now - t0) / MORPH);
       const A = lum[from], B = lum[to], ga = glyphs[from], gb = glyphs[to];
       ctx.clearRect(0, 0, cv.width, cv.height);

@@ -28,7 +28,7 @@ export default function Tabs({ product }: { product: Product }) {
           </ol>
         )}
         {tab === "Tentang buku" && product.description.map((d) => <p key={d} className="lead" style={{ marginTop: 0 }}>{d}</p>)}
-        {tab === "Ulasan" && <p className="lead" style={{ margin: 0 }}>Belum ada ulasan. Ulasan pembeli akan tampil di sini setelah buku dirilis.</p>}
+        {tab === "Ulasan" && <p className="lead" style={{ margin: 0 }}>Belum ada ulasan.</p>}
         {tab === "Tanya jawab" && (
           <dl style={{ margin: 0 }}>
             {product.faq.map((f) => (

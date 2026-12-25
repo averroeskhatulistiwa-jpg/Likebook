@@ -15,11 +15,11 @@ export default function DashPayouts() {
   if (!ready) return null;
   return (
     <>
-      <Head title="Pencairan" sub="Berapa uang yang benar-benar masuk ke rekeningmu.">
+      <Head title="Pencairan" sub="Uang yang masuk ke rekeningmu.">
         <Link href="/dashboard/pengaturan" className="btn">Atur biaya</Link>
       </Head>
       <div className="dash-note">
-        Mode demo: angka di bawah hitungan dari pesanan lunas. Setelah Midtrans/Xendit tersambung, saldo & jadwal pencairan asli diambil dari sana.
+        Mode demo: angka dihitung dari pesanan lunas.
       </div>
       <div className="kpis">
         <Kpi label="Pendapatan kotor" value={rupiah(sum(p))} />

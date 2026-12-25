@@ -5,16 +5,16 @@ import { figures } from "@/lib/figures";
 
 export const metadata: Metadata = {
   title: "Kilas Tokoh: belajar gratis dari tokoh dunia | likebook",
-  description: "Bacaan gratis tiga menit tentang tokoh dunia: kisahnya, pola pikirnya, dan langkah kecil untuk mencobanya.",
+  description: "Bacaan gratis satu menit tentang tokoh dunia.",
 };
 
 export default function Kilas() {
   return (
     <div className="band" data-theme="dark">
       <header className="wrap page-head" style={{ display: "grid", gap: 28 }}>
-        <Split as="h1" className="ys h-xl" text="Tiga menit bersama satu tokoh dunia" />
+        <Split as="h1" className="ys h-xl" text="Satu menit bersama satu tokoh dunia" />
         <p className="lead" data-reveal="" style={{ margin: 0, ["--d" as string]: ".35s" }}>
-          Gratis, tanpa daftar. Setiap kilas berisi kisah singkat, satu pola pikir, dan tiga langkah kecil yang bisa langsung kamu coba.
+          Gratis, tanpa daftar.
         </p>
       </header>
       <section className="wrap kgrid" aria-label="Daftar kilas tokoh">
@@ -31,7 +31,7 @@ export default function Kilas() {
             </li>
           ))}
         </ul>
-        <p className="muted" style={{ maxWidth: 640, marginTop: 28 }}>Semua foto dipotong dan diubah menjadi hitam-putih oleh likebook. Foto berlisensi CC BY-SA tetap memakai lisensi yang sama.</p>
+        <p className="muted" style={{ maxWidth: 640, marginTop: 28 }}>Foto dipotong dan dihitamputihkan oleh likebook. Foto CC BY-SA tetap berlisensi sama.</p>
       </section>
     </div>
   );

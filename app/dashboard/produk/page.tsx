@@ -11,7 +11,7 @@ export default function DashProducts() {
 
   return (
     <>
-      <Head title="Produk" sub="Performa tiap e-book dan versinya. Harga & teks diubah di lib/data.ts.">
+      <Head title="Produk" sub="Performa tiap e-book.">
         <Link href="/jelajahi" className="btn">Lihat di toko</Link>
       </Head>
 

@@ -21,7 +21,7 @@ export default function DashAudience() {
   if (!ready) return null;
   return (
     <>
-      <Head title="Audiens" sub="Orang yang minta dikabari rilis baru (waitlist). Mereka calon pembeli Vol. berikutnya.">
+      <Head title="Audiens" sub="Orang yang minta dikabari rilis baru.">
         <RangePicker value={range} onChange={setRange} />
         <button className="btn" onClick={exportCsv} disabled={!subscribers.length}>Ekspor CSV</button>
       </Head>

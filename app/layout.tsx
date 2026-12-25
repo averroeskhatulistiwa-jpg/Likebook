@@ -10,11 +10,12 @@ const mono = Roboto_Mono({ weight: ["400", "500"], subsets: ["latin"], variable:
 
 export const metadata: Metadata = {
   title: "likebook: belajar dari mereka yang mengubah dunia",
-  description: "Seri e-book biografi visual. Satu tokoh, satu pola pikir, satu aksi nyata. Ada juga bacaan tokoh dunia gratis.",
+  description: "E-book biografi singkat yang bisa langsung kamu praktikkan.",
 };
 
 // Pasang tema tersimpan sebelum halaman tampil, supaya tidak berkedip.
-const themeScript = `try{var t=localStorage.getItem('lb_theme');document.documentElement.dataset.theme=t==='dark'?'dark':'cream'}catch(e){}document.documentElement.classList.add('js')`;
+// ?teks=mono atau ?teks=times: bandingkan dua font teks (uji coba, berlaku selama tab terbuka).
+const themeScript = `try{var t=localStorage.getItem('lb_theme');document.documentElement.dataset.theme=t==='dark'?'dark':'cream';var f=new URLSearchParams(location.search).get('teks');if(f)sessionStorage.setItem('lb_teks',f);if(sessionStorage.getItem('lb_teks')==='mono')document.documentElement.dataset.teks='mono'}catch(e){}document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Motion />
-        <div className="demo-bar">Mode demo: pembayaran masih simulasi, belum ada uang yang ditarik.</div>
+        <div className="demo-bar">Mode demo: pembayaran masih simulasi.</div>
         <Nav />
         <main>{children}</main>
         <Footer />

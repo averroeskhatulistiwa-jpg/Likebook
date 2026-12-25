@@ -39,12 +39,12 @@ export default function DashSettings() {
           </label>
           <button className="btn btn-primary">Simpan</button>
         </form>
-        <p style={{ fontSize: 12, margin: "10px 0 0" }}>Isi sesuai tarif Midtrans/Xendit yang kamu pakai. Dipakai untuk menghitung saldo bersih.</p>
+        <p style={{ fontSize: 12, margin: "10px 0 0" }}>Untuk menghitung saldo bersih.</p>
         {msg && <p className="ok">{msg}</p>}
       </Panel>
 
       <Panel title="Data contoh">
-        <p style={{ marginTop: 0, fontSize: 14 }}>Data contoh = 90 hari penjualan pura-pura (email berakhiran @contoh.id) supaya semua grafik bisa dicoba. Pesanan asli kamu tidak ikut terhapus.</p>
+        <p style={{ marginTop: 0, fontSize: 14 }}>Penjualan pura-pura selama 90 hari. Pesanan asli tidak ikut terhapus.</p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           {sample
             ? <button className="btn" onClick={() => clearSample()}>Hapus data contoh</button>
@@ -55,9 +55,9 @@ export default function DashSettings() {
 
       <Panel title="Keamanan & data">
         <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, display: "grid", gap: 6 }}>
-          <li>Dashboard dikunci dengan nama pengguna & kata sandi (diatur di Vercel → Settings → Environment Variables: DASHBOARD_USER dan DASHBOARD_PASSWORD).</li>
-          <li>Saat ini data tersimpan di browser yang kamu pakai. Buka dari HP lain = data beda.</li>
-          <li>Langkah berikutnya: pindah ke Supabase supaya data pesanan asli tersimpan aman di server.</li>
+          <li>Kata sandi diatur di Vercel: DASHBOARD_USER dan DASHBOARD_PASSWORD.</li>
+          <li>Data masih tersimpan di browser ini saja.</li>
+          <li>Berikutnya: pindah ke Supabase.</li>
         </ul>
       </Panel>
     </>

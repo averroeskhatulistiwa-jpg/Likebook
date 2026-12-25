@@ -31,13 +31,23 @@
   color-scheme: dark;
 }
 
+/* Font teks (uji coba): Times New Roman dari perangkat pengunjung. Berkasnya berlisensi, jadi tidak kita sebar;
+   perangkat yang tidak punya memakai Tinos, font bebas berukuran huruf sama. size-adjust: huruf Times lebih kecil dari Roboto Mono.
+   Kembali ke font lama: ganti isi --font-teks di bawah dengan baris data-teks="mono". */
+@font-face { font-family: "Times Web"; font-weight: 400; font-display: swap; size-adjust: 119%;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), url("./baca/font/tinos-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Times Web"; font-weight: 500 700; font-display: swap; size-adjust: 119%;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), url("./baca/font/tinos-latin-700-normal.woff2") format("woff2"); }
+html { --font-teks: "Times Web", "Times New Roman", Times, serif; }
+html[data-teks="mono"] { --font-teks: var(--font-mono), ui-monospace, monospace; }
+
 /* ===== 2. Dasar ===== */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--muted) transparent; }
 body {
   background: var(--bg); color: var(--fg);
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-teks);
   font-weight: 400; font-size: 15px; line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -58,7 +68,7 @@ p { text-wrap: pretty; }
 .h-xl { font-size: clamp(44px, 7.4vw, 116px); line-height: 1; letter-spacing: -.02em; }
 .h-lg { font-size: clamp(34px, 5vw, 76px); line-height: 1.04; letter-spacing: -.015em; }
 .h-md { font-size: clamp(26px, 3vw, 42px); line-height: 1.14; letter-spacing: -.01em; }
-.lead { font-size: clamp(15px, 1.2vw, 18px); max-width: 56ch; }
+.lead { font-size: clamp(17px, 1.4vw, 21px); max-width: 56ch; }
 
 /* Blok dengan tema sendiri: <section data-theme="dark" class="band"> */
 .band, .invert { background: var(--bg); color: var(--fg); }
@@ -206,7 +216,7 @@ html[data-dir="down"] .nav:not(.open):not(:focus-within) { transform: translateY
 .js [data-reveal="flip"] { transform: perspective(1400px) rotateY(-70deg); transform-origin: left center; }
 .js [data-reveal="rise"] { transform: translateY(110%); }
 .js [data-reveal="line"] { opacity: 1; transform: scaleX(0); transform-origin: left; }
-.js [data-reveal].in { opacity: 1; transform: none; clip-path: inset(0); }
+.js [data-reveal].in { opacity: 1; transform: none; }
 .js [data-reveal="clip"].in .fig:not(:hover) img { transform: none; }
 
 /* Judul muncul kata demi kata */
@@ -250,20 +260,12 @@ html[data-dir="down"] .nav:not(.open):not(:focus-within) { transform: translateY
   .wp { flex: none; min-height: 0; height: min(112vw, 560px); }
 }
 
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: clamp(18px, 2.4vw, 34px) 0; }
-.marquee-track { display: flex; width: max-content; animation: marquee 46s linear infinite; }
-.marquee-track > div { display: flex; align-items: center; }
-.marquee-track span { font-size: clamp(30px, 4.4vw, 68px); line-height: 1.1; white-space: nowrap; padding: 0 clamp(20px, 2.6vw, 44px); }
-.marquee-track i { width: 8px; height: 8px; background: currentColor; border-radius: 50%; flex: none; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Kalimat yang menyala mengikuti scroll */
-.mani { height: 260vh; }
+.mani { height: 200vh; }
 .mani-stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: center; gap: 36px; }
 .mani p.big { margin: 0; font-size: clamp(32px, 5.4vw, 88px); line-height: 1.1; letter-spacing: -.02em; max-width: 17em; text-wrap: wrap; }
 .mani p.big span { opacity: clamp(.14, calc(var(--p, 1) * var(--n) * 1.25 - var(--i)), 1); }
-.mani .note { opacity: clamp(0, calc((var(--p, 1) - .86) * 12), 1); }
 
 /* Deret tokoh bergerak ke samping */
 .rail { height: 380vh; }
@@ -377,6 +379,7 @@ html[data-dir="down"] .nav:not(.open):not(:focus-within) { transform: translateY
 .khero .wrap { position: relative; z-index: 2; padding-bottom: clamp(36px, 7vh, 84px); }
 @media (max-width: 760px) { .khero-img { width: 100%; bottom: 22%; } .khero::after { background: linear-gradient(0deg, #0a0a0a 34%, transparent 76%); } }
 .kcols { display: grid; grid-template-columns: 220px minmax(0, 680px); gap: clamp(24px, 7vw, 130px); }
+.kcols > div > p { font-size: clamp(17px, 1.4vw, 20px); }
 .kcols > aside { position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; }
 @media (max-width: 860px) { .kcols { grid-template-columns: 1fr; gap: 24px; } .kcols > aside { position: static; } }
 .kcols p { font-size: 17px; line-height: 1.8; }
@@ -472,7 +475,7 @@ html[data-dir="down"] .nav:not(.open):not(:focus-within) { transform: translateY
 .spine .v { writing-mode: vertical-rl; rotate: 180deg; font-family: var(--font-serif), serif; font-size: 20px; white-space: nowrap; transition: transform .5s var(--ease); }
 .spine:hover .v { transform: translateY(-10px); }
 .spine .n { font-size: 12px; font-weight: 500; }
-.fn { font-size: 15px; vertical-align: super; position: relative; top: -.2em; font-family: var(--font-mono), monospace; margin-left: 10px; letter-spacing: 0; }
+.fn { font-size: 15px; vertical-align: super; position: relative; top: -.2em; font-family: var(--font-teks); margin-left: 10px; letter-spacing: 0; }
 .footnotes { display: grid; gap: 14px; border-top: 1px solid currentColor; padding-top: 20px; font-size: 15px; }
 .ribbon { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 20; display: grid; gap: 4px; mix-blend-mode: difference; color: #fff; }
 .ribbon a { width: 28px; height: 18px; display: flex; align-items: center; justify-content: flex-end; }
@@ -563,6 +566,5 @@ textarea.input { padding: 12px 14px; min-height: 180px; resize: vertical; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
   .js [data-reveal], .js [data-reveal="clip"] > *, .js .split .w > span { opacity: 1; transform: none; clip-path: none; }
-  .marquee-track { animation: none; }
-  .mani { height: auto; } .mani-stick { position: static; height: auto; padding: 120px 0; } .mani p.big span, .mani .note { opacity: 1; }
+  .mani { height: auto; } .mani-stick { position: static; height: auto; padding: 120px 0; } .mani p.big span { opacity: 1; }
 }

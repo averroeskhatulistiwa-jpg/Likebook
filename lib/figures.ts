@@ -1,4 +1,4 @@
-// Kilas Tokoh: bacaan gratis ±3 menit. Setiap fakta di sini punya sumber di daftar `sources`.
+// Kilas Tokoh: bacaan gratis ±1 menit. Setiap fakta di sini punya sumber di daftar `sources`.
 // Catatan: tokoh di sini BUKAN daftar volume yang akan terbit. Daftar volume ada di lib/data.ts.
 
 export type Figure = {
@@ -27,19 +27,19 @@ export const figures: Figure[] = [
     name: "Steve Jobs",
     years: "1955–2011",
     field: "Teknologi",
-    hook: "Ia kembali ke perusahaan yang hampir tumbang, lalu mulai dengan membuang.",
+    hook: "Ia membenahi Apple dengan memangkas.",
     story: [
-      "Pada 1971, seorang teman bernama Bill Fernandez memperkenalkan Steve Jobs kepada Steve Wozniak. Lima tahun kemudian, keduanya memulai Apple dari sebuah rumah di Los Altos, California.",
-      "Jobs keluar dari Apple pada 1985, lalu kembali pada 1997 ketika perusahaan itu sedang goyah. Langkah pertamanya bukan menambah produk baru. Ia memangkas sekitar 70% lini produk hingga tersisa empat.",
-      "Fokus itu membuka jalan bagi produk-produk berikutnya, termasuk iPhone yang diperkenalkan pada 2007.",
+      "Pada 1976, Steve Jobs dan Steve Wozniak memulai Apple dari sebuah rumah di Los Altos.",
+      "Ia keluar pada 1985, lalu kembali pada 1997 saat Apple sedang goyah. Langkah pertamanya: memangkas sekitar 70% produk hingga tersisa empat.",
+      "Sepuluh tahun kemudian, ia memperkenalkan iPhone.",
     ],
     mindset: {
       title: "Fokus berarti berani berkata tidak",
-      body: "Kebanyakan orang mengira fokus adalah mengerjakan sesuatu dengan lebih keras. Bagi Jobs, fokus adalah memilih apa yang tidak dikerjakan. Dengan empat produk saja, setiap orang di perusahaan tahu apa yang paling penting.",
+      body: "Fokus adalah memilih apa yang tidak dikerjakan.",
     },
     actions: ["Tulis semua hal yang sedang kamu kerjakan.", "Lingkari dua yang paling penting.", "Tunda satu hal lain minggu ini, tanpa rasa bersalah."],
     timeline: [
-      { y: "1971", t: "Diperkenalkan kepada Steve Wozniak oleh Bill Fernandez" },
+      { y: "1971", t: "Bertemu Steve Wozniak" },
       { y: "1976", t: "Memulai Apple di Los Altos" },
       { y: "1985", t: "Keluar dari Apple dan mendirikan NeXT" },
       { y: "1997", t: "Kembali ke Apple dan memangkas lini produk" },
@@ -54,15 +54,15 @@ export const figures: Figure[] = [
     name: "R.A. Kartini",
     years: "1879–1904",
     field: "Tokoh Indonesia",
-    hook: "Ruang geraknya dibatasi tembok rumah. Pikirannya menyeberangi lautan lewat surat.",
+    hook: "Tubuhnya dipingit, pikirannya menyeberangi lautan.",
     story: [
-      "Kartini lahir di Mayong, Jepara, pada 21 April 1879. Ia sempat belajar di sekolah Belanda, lalu harus menjalani masa pingitan seperti gadis bangsawan Jawa pada zamannya.",
-      "Karena fasih berbahasa Belanda, ia menulis surat kepada sahabat-sahabat pena di Eropa. Isinya tajam: tentang pendidikan, kebebasan, dan nasib perempuan di Jawa.",
-      "Setelah menikah dan pindah ke Rembang, ia membuka sekolah untuk perempuan di kompleks kantor kabupaten. Kartini wafat pada usia 25 tahun, empat hari setelah melahirkan. Tujuh tahun kemudian surat-suratnya diterbitkan, dan sekolah-sekolah Kartini mulai bermunculan.",
+      "Kartini lahir di Jepara pada 1879. Seperti gadis bangsawan Jawa pada zamannya, ia harus menjalani pingitan.",
+      "Dari rumah, ia menulis surat kepada sahabat pena di Eropa: tentang pendidikan, kebebasan, dan nasib perempuan.",
+      "Ia lalu membuka sekolah perempuan di Rembang. Kartini wafat pada usia 25 tahun, dan surat-suratnya terbit tujuh tahun kemudian.",
     ],
     mindset: {
       title: "Mulai dari alat yang ada di tangan",
-      body: "Kartini tidak menunggu bebas untuk mulai bersuara. Yang ia punya hanya pena, bahasa, dan waktu. Ia memakai ketiganya sampai habis. Keterbatasan mengubah caranya bergerak, bukan arah tujuannya.",
+      body: "Ia hanya punya pena, bahasa, dan waktu. Ia memakai ketiganya sampai habis.",
     },
     actions: ["Tulis satu hal yang terasa menghalangimu.", "Tulis tiga alat yang sudah kamu punya hari ini.", "Pakai salah satunya selama 15 menit malam ini."],
     timeline: [
@@ -80,15 +80,15 @@ export const figures: Figure[] = [
     name: "Marie Curie",
     years: "1867–1934",
     field: "Sains",
-    hook: "Satu ton bijih, sepersepuluh gram hasil. Ia tetap menganggapnya sepadan.",
+    hook: "Satu ton bijih demi sepersepuluh gram hasil.",
     story: [
-      "Marie Curie lahir di Warsawa pada 1867. Karena kesempatan kuliah bagi perempuan tertutup di sana, ia belajar di “Universitas Terbang”, kampus rahasia yang menerima perempuan, sambil bekerja sebagai guru privat.",
-      "Akhir 1891 ia berangkat ke Prancis. Pada 1898, bersama suaminya, Pierre, ia mengumumkan dua unsur baru: polonium, yang dinamai dari tanah kelahirannya, dan radium.",
-      "Membuktikannya butuh kerja yang nyaris tidak masuk akal. Dari satu ton bijih uraninit, hanya sepersepuluh gram radium klorida yang berhasil dipisahkan pada 1902. Ia kemudian menerima Nobel Fisika (1903) dan Nobel Kimia (1911), dan sengaja tidak mematenkan cara memurnikan radium.",
+      "Marie Curie lahir di Warsawa, saat kampus di sana tertutup bagi perempuan. Ia belajar di kampus rahasia, lalu pindah ke Prancis.",
+      "Pada 1898, ia dan Pierre mengumumkan dua unsur baru: polonium dan radium.",
+      "Dari satu ton bijih, ia hanya mendapat sepersepuluh gram radium klorida. Ia kemudian meraih dua Nobel.",
     ],
     mindset: {
       title: "Tekun pada proses yang tidak terlihat",
-      body: "Hasil besar sering lahir dari pekerjaan yang membosankan dan tidak ditonton siapa pun. Curie mengolah berton-ton bahan demi sesuatu yang bahkan sulit dilihat mata. Ia percaya pada prosesnya, lalu mengulanginya.",
+      body: "Hasil besar lahir dari kerja membosankan yang diulang terus.",
     },
     actions: ["Pilih satu keterampilan yang ingin kamu kuasai.", "Latih 20 menit sehari selama tujuh hari.", "Catat jumlah latihannya, bukan hasilnya."],
     timeline: [
@@ -106,15 +106,15 @@ export const figures: Figure[] = [
     name: "Abraham Lincoln",
     years: "1809–1865",
     field: "Kepemimpinan",
-    hook: "Total sekolah formalnya kurang dari setahun. Selebihnya ia pinjam dari buku.",
+    hook: "Sekolahnya kurang dari setahun.",
     story: [
-      "Lincoln lahir di sebuah pondok kayu satu ruangan di Kentucky pada 1809. Sampai usia 15 tahun, total sekolah formalnya kurang dari 12 bulan. Selebihnya ia belajar sendiri.",
-      "Jalan politiknya penuh kekalahan. Ia kalah dalam pemilihan parlemen Illinois pada 1832, gagal menjadi senator pada 1854, dan gagal lagi pada 1858.",
-      "Dua tahun setelah kekalahan terakhir itu, ia terpilih menjadi Presiden Amerika Serikat. Pada 1 Januari 1863 ia mengeluarkan Proklamasi Emansipasi, langkah penting menuju berakhirnya perbudakan di negaranya.",
+      "Lincoln lahir di pondok kayu satu ruangan di Kentucky. Sekolah formalnya kurang dari setahun.",
+      "Ia kalah dalam pemilihan parlemen pada 1832, lalu gagal menjadi senator dua kali.",
+      "Dua tahun setelah kekalahan terakhir, ia terpilih menjadi Presiden Amerika Serikat dan mengeluarkan Proklamasi Emansipasi pada 1863.",
     ],
     mindset: {
       title: "Kalah itu data, bukan vonis",
-      body: "Setiap kekalahan membuat Lincoln lebih dikenal, lebih terlatih berbicara, dan lebih jelas tentang apa yang ia perjuangkan. Ia tidak menghitung berapa kali jatuh. Ia menghitung apa yang ia bawa saat bangun.",
+      body: "Jangan hitung berapa kali jatuh. Hitung apa yang kamu bawa saat bangun.",
     },
     actions: ["Ingat satu kegagalanmu dalam setahun terakhir.", "Tulis dua hal yang kamu pelajari darinya.", "Coba lagi dalam ukuran yang lebih kecil minggu ini."],
     timeline: [
@@ -132,15 +132,15 @@ export const figures: Figure[] = [
     name: "Nikola Tesla",
     years: "1856–1943",
     field: "Teknologi",
-    hook: "Ia merancang motor listrik yang idenya masih dipakai lebih dari seabad kemudian.",
+    hook: "Idenya masih dipakai lebih dari seabad kemudian.",
     story: [
-      "Tesla lahir pada 1856 di Smiljan, yang kini masuk wilayah Kroasia. Ia dikenal mampu menghitung integral di dalam kepala.",
-      "Pada Juni 1884 ia pindah ke New York dan langsung bekerja di bengkel mesin milik Thomas Edison. Ia tidak lama di sana, karena punya gagasan sendiri tentang arus bolak-balik.",
-      "Motor induksinya dipatenkan pada Mei 1888, lalu dilisensikan kepada George Westinghouse. Pada 1960, namanya diabadikan sebagai satuan internasional untuk kerapatan fluks magnet: tesla.",
+      "Tesla lahir di Smiljan, kini wilayah Kroasia. Ia bisa menghitung integral di dalam kepala.",
+      "Pada 1884, ia pindah ke New York dan sempat bekerja untuk Thomas Edison.",
+      "Empat tahun kemudian, ia mematenkan motor induksi. Kini namanya menjadi satuan internasional: tesla.",
     ],
     mindset: {
       title: "Selesaikan dulu di kepala",
-      body: "Sebelum menyentuh alat, bayangkan cara kerjanya sampai rinci: mana yang berputar, mana yang macet, mana yang panas. Berpikir jernih di awal menghemat banyak percobaan yang tidak perlu.",
+      body: "Bayangkan cara kerjanya sampai rinci sebelum menyentuh alat.",
     },
     actions: ["Pilih satu ide yang ingin kamu buat.", "Gambar alurnya di kertas, tanpa membuka laptop.", "Temukan satu bagian yang paling mungkin gagal."],
     timeline: [
@@ -158,15 +158,15 @@ export const figures: Figure[] = [
     name: "Florence Nightingale",
     years: "1820–1910",
     field: "Sains",
-    hook: "Ia merawat tentara dengan lampu di tangan, lalu mengubah kebijakan dengan grafik.",
+    hook: "Ia mengubah kebijakan dengan grafik.",
     story: [
-      "Pada November 1854, Nightingale tiba di rumah sakit militer Scutari bersama 38 perawat sukarelawan. Bangunannya penuh sesak, saluran airnya rusak, dan udaranya pengap.",
-      "Pada musim dingin pertamanya di sana, 4.077 tentara meninggal. Yang mengejutkan, korban penyakit seperti tifus dan kolera sepuluh kali lebih banyak daripada korban luka perang.",
-      "Ia mengumpulkan angka-angka itu dan menyajikannya dalam diagram yang mudah dipahami para pembuat keputusan. Pada 1859 ia menjadi perempuan pertama yang diterima di Royal Statistical Society, dan setahun kemudian mendirikan sekolah perawat di London.",
+      "Pada 1854, Nightingale tiba di rumah sakit militer Scutari bersama 38 perawat.",
+      "Musim dingin itu, 4.077 tentara meninggal. Korban penyakit sepuluh kali lebih banyak daripada korban luka.",
+      "Ia mengubah angka itu menjadi diagram yang mudah dipahami para pembuat keputusan.",
     ],
     mindset: {
       title: "Ubah kepedulian menjadi bukti",
-      body: "Rasa iba saja tidak menggerakkan birokrasi. Nightingale mencatat, menghitung, lalu menggambar datanya agar orang yang sibuk pun paham dalam sekali lihat. Data yang rapi membuat kebaikan sulit ditolak.",
+      body: "Rasa iba saja tidak cukup. Data yang rapi sulit ditolak.",
     },
     actions: ["Pilih satu masalah di sekitarmu.", "Catat angkanya selama tiga hari.", "Tunjukkan catatan itu kepada satu orang yang bisa membantu."],
     timeline: [
@@ -183,15 +183,15 @@ export const figures: Figure[] = [
     name: "Leonardo da Vinci",
     years: "1452–1519",
     field: "Seni & Desain",
-    hook: "Ia meninggalkan sekitar 13.000 halaman catatan. Hampir semuanya berisi pertanyaan.",
+    hook: "Ia mencatat sekitar 13.000 halaman.",
     story: [
-      "Leonardo lahir di Vinci, Toskana, pada 1452. Sekitar usia 14 tahun ia masuk bengkel seniman Andrea del Verrocchio dan berlatih di sana selama tujuh tahun.",
-      "Ia tidak berhenti di lukisan. Ia membedah tubuh manusia di rumah sakit untuk memahami otot, merancang mesin, dan mengamati air, burung, serta cahaya.",
-      "Semua itu ia tuang ke dalam catatan yang jumlahnya mencapai sekitar 13.000 halaman, kebanyakan ditulis terbalik seperti bayangan cermin. Mona Lisa ia mulai sekitar 1503 dan terus ia sempurnakan bertahun-tahun.",
+      "Leonardo lahir di Vinci pada 1452. Sekitar usia 14 tahun, ia masuk bengkel seniman Verrocchio.",
+      "Ia melukis, membedah tubuh manusia, merancang mesin, dan mengamati burung.",
+      "Semuanya ia catat dalam sekitar 13.000 halaman, kebanyakan dengan tulisan terbalik.",
     ],
     mindset: {
       title: "Rasa ingin tahu yang dicatat",
-      body: "Banyak orang penasaran, sedikit yang mencatatnya. Leonardo menggambar apa yang ia lihat sampai ia benar-benar paham. Catatan membuat rasa ingin tahu berubah menjadi pengetahuan yang bisa dipakai lagi.",
+      body: "Banyak orang penasaran, sedikit yang mencatatnya.",
     },
     actions: ["Siapkan satu catatan khusus, di kertas atau HP.", "Tulis tiga pertanyaan tentang hal yang kamu lihat hari ini.", "Cari jawaban salah satunya sebelum tidur."],
     timeline: [

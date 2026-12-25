@@ -36,7 +36,7 @@ export default function DashCustomers() {
   if (!ready) return null;
   return (
     <>
-      <Head title="Pelanggan" sub="Orang yang sudah membayar. Satu email = satu pelanggan.">
+      <Head title="Pelanggan" sub="Orang yang sudah membayar.">
         <button className="btn" onClick={exportCsv} disabled={!shown.length}>Ekspor CSV</button>
       </Head>
       <div className="kpis">

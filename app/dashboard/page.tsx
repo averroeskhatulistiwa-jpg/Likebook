@@ -43,7 +43,7 @@ export default function DashHome() {
   if (!ready) return null;
   return (
     <>
-      <Head title={`${greet}`} sub="Ringkasan toko likebook kamu hari ini.">
+      <Head title={`${greet}`} sub="Ringkasan toko hari ini.">
         <Link href="/dashboard/penjualan" className="btn">Lihat penjualan</Link>
       </Head>
 

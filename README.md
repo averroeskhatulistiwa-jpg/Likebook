@@ -12,7 +12,7 @@ npm run dev   # buka http://localhost:3000
 | URL | Isi |
 |---|---|
 | `/` | Beranda: potret dari huruf, Kilas Tokoh, isi buku, Vol. 01, daftar volume, waitlist |
-| `/kilas` | Kilas Tokoh: bacaan gratis tiga menit (data di `lib/figures.ts`) |
+| `/kilas` | Kilas Tokoh: bacaan gratis satu menit (data di `lib/figures.ts`) |
 | `/jelajahi` | Katalog + cari + filter kategori + "Ingatkan saya" |
 | `/produk/think-different-steve-jobs` | Detail produk, pilih versi, kode promo, daftar isi, FAQ |
 | `/checkout` | Data pembeli → bayar (simulasi) → selesai |

@@ -8,12 +8,11 @@ import Tasks from "./Tasks";
 
 export const metadata: Metadata = {
   title: "Tentang likebook: buku kecil tentang orang-orang besar",
-  description: "Kenalan dengan likebook: e-book biografi visual yang singkat, faktanya dicek, dan ditutup dengan aksi nyata.",
+  description: "E-book biografi singkat yang bisa langsung kamu praktikkan.",
 };
 
 const CHAPTERS = [
   { id: "prolog", label: "Prolog" },
-  { id: "isi", label: "Daftar isi" },
   { id: "babak-1", label: "Babak 1: Mengapa kami ada" },
   { id: "babak-2", label: "Babak 2: Isi satu volume" },
   { id: "babak-3", label: "Babak 3: Rak buku" },
@@ -25,11 +24,10 @@ const LIGHT = ["#FFFFFF", "#e8e6e1", "#cfccc4", "#a8a59e"];
 const d = (s: number) => ({ ["--d" as string]: `${s}s` });
 
 const FAQ = [
-  ["E-book", "Buku dalam bentuk file digital (PDF). Bisa dibaca di HP, tablet, atau laptop, tanpa aplikasi khusus."],
-  ["Volume", "Satu buku tentang satu tokoh. Vol. 01 tentang Steve Jobs, volume berikutnya tokoh lain."],
-  ["Babak", "Bagian cerita, seperti episode film. Satu volume punya 8 babak, dari awal perjalanan sampai puncaknya."],
-  ["Bagian Aksi", "Halaman terakhir berisi langkah kecil untuk mempraktikkan pola pikir sang tokoh minggu ini juga."],
-  ["Cara beli", "Pilih buku, bayar pakai QRIS, dompet digital, atau transfer bank, lalu tautan unduhan dikirim ke email dan muncul di Perpustakaanku."],
+  ["E-book", "Buku digital untuk HP, tablet, dan laptop."],
+  ["Volume", "Satu buku tentang satu tokoh."],
+  ["Babak", "Bagian cerita, seperti episode film."],
+  ["Bagian Aksi", "Langkah kecil di akhir buku."],
 ];
 
 export default function Tentang() {
@@ -50,10 +48,10 @@ export default function Tentang() {
             <span className="chap-tag" data-reveal="">Prolog</span>
             <div style={{ marginTop: 18 }}><Split as="h1" className="ys h-lg" text="Buku kecil tentang orang‑orang besar." /></div>
             <p data-reveal="" style={{ ...d(0.2), fontSize: 16, maxWidth: 520, marginTop: 22 }}>
-              likebook adalah seri e-book biografi yang singkat, penuh gambar, dan langsung bisa dipraktikkan. Satu buku, satu tokoh, satu pola pikir yang bisa kamu pakai hari ini.
+              Satu buku, satu tokoh, satu pola pikir yang bisa kamu pakai.
             </p>
             <div data-reveal="" style={{ ...d(0.3), display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-              <a href="#isi" className="btn btn-primary">Buka daftar isi <span className="arr">↓</span></a>
+              <a href="#babak-1" className="btn btn-primary">Mulai membaca <span className="arr">↓</span></a>
               <Link href={`/produk/${p.slug}`} className="btn">Lihat Vol. 01</Link>
             </div>
           </div>
@@ -74,59 +72,38 @@ export default function Tentang() {
         <span className="folio">1</span>
       </section>
 
-      {/* DAFTAR ISI */}
-      <section id="isi" className="chap invert">
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)" }}>
-          <span className="chap-tag" data-reveal="">Daftar isi</span>
-          <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Halaman ini juga sebuah buku." /></div>
-          <nav aria-label="Daftar isi halaman tentang">
-            {CHAPTERS.slice(2).map((c, i) => (
-              <a key={c.id} href={`#${c.id}`} className="toc-line" data-reveal="left" style={d(i * 0.07)}>
-                <span className="ys">{c.label}</span>
-                <span className="dots" aria-hidden="true" />
-                <span>{String(i + 3).padStart(2, "0")}</span>
-              </a>
-            ))}
-          </nav>
-        </div>
-        <span className="folio">2</span>
-      </section>
-
       {/* BABAK 1 — kenapa ada */}
       <section id="babak-1" className="chap">
         <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)", display: "flex", flexWrap: "wrap", gap: 48 }}>
           <div style={{ flex: "1 1 520px", maxWidth: 680 }}>
             <span className="chap-tag" data-reveal="">Babak 1: Mengapa kami ada</span>
             <p className="drop" data-reveal="" style={{ fontSize: 18, marginTop: 24 }}>
-              Banyak dari kita kagum pada orang sukses, tapi jarang tahu cara berpikir mereka. Biografi yang ada tebalnya ratusan halaman, jarang selesai dibaca, dan begitu ditutup, semangatnya ikut hilang. likebook dibuat untuk memperbaiki itu.
+              Biografi biasanya tebal dan jarang selesai dibaca. likebook membuatnya singkat.
             </p>
             <blockquote className="pull" data-reveal="left" style={d(0.1)}>
-              Kami tidak ingin kamu sekadar kagum. Kami ingin kamu bergerak.
+              Jangan cuma kagum. Bergerak.
             </blockquote>
-            <p data-reveal="" style={{ fontSize: 16, marginTop: 24 }}>
-              Karena itu setiap volume kami tulis ringkas, kami susun visual seperti majalah, dan kami tutup dengan tugas kecil yang bisa kamu kerjakan minggu ini.
-            </p>
           </div>
           <aside style={{ flex: "0 1 280px", alignSelf: "center" }} data-reveal="right">
             <div className="margin-note">
               <div className="lbl" style={{ marginBottom: 6 }}>Catatan pinggir</div>
-              Tidak perlu jadi kutu buku. Satu volume bisa dicicil 10 menit sehari, dari HP, sambil menunggu kelas atau di perjalanan.
+              Cukup 10 menit sehari, dari HP.
             </div>
           </aside>
         </div>
-        <span className="folio">3</span>
+        <span className="folio">2</span>
       </section>
 
       {/* BABAK 2 — isi satu volume, halaman membalik */}
       <section id="babak-2" className="chap">
         <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)" }}>
           <span className="chap-tag" data-reveal="">Babak 2: Isi satu volume</span>
-          <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Tiga lembar yang membuat satu kisah jadi milikmu." /></div>
+          <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Kisah, pola pikir, aksi." /></div>
           <div className="spread">
             {[
-              ["", "1", "Kisahnya", "Perjalanan hidup sang tokoh dalam 8 babak pendek, dari awal yang biasa sampai momen puncaknya.", "Prolog sampai Babak 8"],
-              ["", "2", "Pola pikirnya", "Di tiap babak kami garis bawahi cara berpikir yang membuat dia berbeda, dengan bahasa sehari-hari.", "Sorotan tiap babak"],
-              ["", "3", "Aksimu", "Bagian Aksi di akhir buku: langkah kecil untuk mencoba pola pikir itu di hidupmu sendiri.", "Hal. 70–76 di Vol. 01"],
+              ["", "1", "Kisahnya", "Hidup sang tokoh dalam delapan babak.", "Prolog sampai Babak 8"],
+              ["", "2", "Pola pikirnya", "Cara berpikir yang membuatnya berbeda.", "Sorotan tiap babak"],
+              ["", "3", "Aksimu", "Langkah kecil untuk minggu ini.", "Hal. 70–76 di Vol. 01"],
             ].map(([, no, t, desc, pg], i) => (
               <div key={no} className="leaf spot" data-reveal="flip" style={d(i * 0.22)}>
                 <span className="no">{no}</span>
@@ -137,7 +114,7 @@ export default function Tentang() {
             ))}
           </div>
         </div>
-        <span className="folio">4</span>
+        <span className="folio">3</span>
       </section>
 
       {/* BABAK 3 — rak buku */}
@@ -146,7 +123,6 @@ export default function Tentang() {
           <span className="chap-tag" data-reveal="">Babak 3: Rak buku</span>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16, margin: "14px 0 36px" }}>
             <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Satu rak, banyak cara jadi hebat." /></div>
-            <p data-reveal="" style={{ margin: 0, fontSize: 14, maxWidth: 360 }}>Vol. 01 tentang Steve Jobs. Volume berikutnya dari bidang bisnis, sains, seni, kepemimpinan, sampai tokoh Indonesia.</p>
           </div>
           <div className="shelf">
             {shelf.map((b, i) => (
@@ -159,7 +135,7 @@ export default function Tentang() {
             ))}
           </div>
         </div>
-        <span className="folio">5</span>
+        <span className="folio">4</span>
       </section>
 
       {/* KLIMAKS — fakta dicek */}
@@ -170,17 +146,17 @@ export default function Tentang() {
             <div className="ys" style={{ fontSize: "clamp(120px,20vw,260px)", lineHeight: 1, margin: "18px 0 24px", fontVariantNumeric: "lining-nums" }}>
               <span data-count="36">0</span><span className="fn">1 2 3</span>
             </div>
-            <p data-reveal="" style={{ fontSize: 16, maxWidth: 440 }}>klaim penting di Vol. 01 kami cek ke sumbernya, satu per satu. 7 di antaranya ternyata keliru di versi yang sering beredar, dan sudah kami betulkan. Contohnya ada di catatan kaki.</p>
+            <p data-reveal="" style={{ fontSize: 16, maxWidth: 440 }}>klaim di Vol. 01 kami cek ke sumbernya. Tujuh yang keliru sudah kami betulkan.</p>
           </div>
           <ol className="footnotes" style={{ flex: "1 1 360px", margin: 0, paddingLeft: 22 }}>
             {[
-              "Garasi tempat Apple dimulai ada di Los Altos, California.",
-              "Steve Jobs dan Steve Wozniak dikenalkan oleh teman mereka, Bill Fernandez, pada 1971.",
-              "Saat Jobs kembali ke Apple, lini produknya dipangkas sekitar 70% hingga tersisa 4 produk.",
+              "Garasi Apple ada di Los Altos.",
+              "Bill Fernandez mengenalkan Jobs dan Wozniak pada 1971.",
+              "Jobs memangkas sekitar 70% produk Apple, tersisa empat.",
             ].map((t, i) => <li key={t} data-reveal="right" style={d(0.15 + i * 0.12)}>{t}</li>)}
           </ol>
         </div>
-        <span className="folio">6</span>
+        <span className="folio">5</span>
       </section>
 
       {/* BAGIAN AKSI — interaktif */}
@@ -188,19 +164,18 @@ export default function Tentang() {
         <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
           <div style={{ flex: "1 1 380px" }}>
             <span className="chap-tag" data-reveal="">Bagian Aksi</span>
-            <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Jangan cuma dibaca. Coba sekarang." /></div>
-            <p data-reveal="" style={{ fontSize: 15, maxWidth: 460, margin: 0 }}>Begini rasanya Bagian Aksi di setiap volume likebook. Centang tiga tugas kecil ini.</p>
+            <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Coba sekarang." /></div>
           </div>
           <div style={{ flex: "1 1 380px" }} data-reveal="zoom"><Tasks /></div>
         </div>
-        <span className="folio">7</span>
+        <span className="folio">6</span>
       </section>
 
       {/* CATATAN KAKI — istilah untuk pemula */}
       <section id="catatan" className="chap">
         <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)" }}>
           <span className="chap-tag" data-reveal="">Catatan kaki</span>
-          <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Istilah yang perlu kamu tahu." /></div>
+          <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Istilah singkat." /></div>
           <dl style={{ margin: 0, display: "grid", gap: 0 }}>
             {FAQ.map(([k, v], i) => (
               <div key={k} data-reveal="" style={{ ...d(i * 0.06), display: "grid", gridTemplateColumns: "minmax(110px, 200px) 1fr", gap: 20, padding: "24px 0", borderTop: "1px solid var(--line)" }}>
@@ -210,14 +185,14 @@ export default function Tentang() {
             ))}
           </dl>
         </div>
-        <span className="folio">8</span>
+        <span className="folio">7</span>
       </section>
 
       {/* PENUTUP */}
       <section id="tunggu" className="chap">
         <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)", textAlign: "center", display: "grid", justifyItems: "center", gap: 20 }}>
           <span className="chap-tag" data-reveal="">Tamat?</span>
-          <Split className="ys h-xl" text="Belum. Ini baru halaman pertamamu." />
+          <Split className="ys h-xl" text="Belum. Ini baru mulai." />
           <div data-reveal="" style={{ ...d(0.15), display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
             <Link href={`/produk/${p.slug}`} className="btn btn-primary">Mulai dari Vol. 01</Link>
             <Link href="/jelajahi" className="btn">Lihat rak lengkap</Link>
@@ -227,7 +202,7 @@ export default function Tentang() {
             <WaitlistForm />
           </div>
         </div>
-        <span className="folio">9</span>
+        <span className="folio">8</span>
       </section>
     </>
   );

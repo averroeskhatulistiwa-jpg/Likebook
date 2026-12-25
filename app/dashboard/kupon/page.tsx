@@ -42,7 +42,7 @@ export default function DashCoupons() {
   if (!ready) return null;
   return (
     <>
-      <Head title="Kupon" sub="Kode diskon untuk promo, misalnya buat followers Instagram." />
+      <Head title="Kupon" sub="Kode diskon untuk promo." />
       <Panel title="Buat kupon baru">
         <form onSubmit={add} style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end" }}>
           <label className="field" style={{ flex: "1 1 220px" }}>Kode
