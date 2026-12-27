@@ -38,7 +38,7 @@ export default function Beranda() {
           })}
         </div>
       </section>
-      <p className="ap-kredit"><Link href="/app/kredit">Kredit foto</Link></p>
+      <p className="ap-kredit"><Link href="/app/kredit">Kredit foto dan suara</Link></p>
     </>
   );
 }
