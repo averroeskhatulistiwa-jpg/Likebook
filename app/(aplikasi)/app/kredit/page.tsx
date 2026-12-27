@@ -18,7 +18,7 @@ export default function Kredit() {
         ))}
       </ul>
       <p className="ap-catatan">Foto dipotong agar pas di layar. Foto CC BY-SA yang kami olah tetap berlisensi sama.</p>
-      <p className="ap-catatan">Suara narator dibuat dengan AI memakai Supertonic 3, bukan rekaman orang sungguhan.</p>
+      <p className="ap-catatan">Suara narator dibuat dengan AI memakai VoxCPM2, bukan rekaman orang sungguhan.</p>
     </>
   );
 }
