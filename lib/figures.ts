@@ -46,7 +46,7 @@ export const figures: Figure[] = [
       { y: "2007", t: "Memperkenalkan iPhone" },
     ],
     sources: [wiki("Steve_Jobs"), { label: "Catatan cek fakta likebook Vol. 01", url: "/tentang#klimaks" }],
-    photo: { credit: "Bernard Gotfryd", license: "Domain publik (Library of Congress)", url: "https://commons.wikimedia.org/wiki/Category:Steve_Jobs" },
+    photo: { credit: "Bernard Gotfryd, 1984", license: "Domain publik (Library of Congress)", url: "https://www.loc.gov/pictures/item/2020731396/" },
     product: "think-different-steve-jobs",
   },
   {
@@ -125,7 +125,7 @@ export const figures: Figure[] = [
       { y: "1863", t: "Proklamasi Emansipasi dan Pidato Gettysburg" },
     ],
     sources: [wiki("Abraham_Lincoln")],
-    photo: { credit: "Alexander Gardner, 1863", license: "Domain publik", url: commons("Abraham Lincoln O-77 matte collodion print.jpg") },
+    photo: { credit: "Alexander Gardner, 1863", license: "Domain publik (Library of Congress)", url: "https://www.loc.gov/pictures/item/2002725260/" },
   },
   {
     slug: "nikola-tesla",
@@ -176,7 +176,7 @@ export const figures: Figure[] = [
       { y: "1860", t: "Mendirikan sekolah perawat di St Thomas’ Hospital" },
     ],
     sources: [wiki("Florence_Nightingale")],
-    photo: { credit: "Henry Hering, sekitar 1858", license: "Domain publik", url: commons("Florence Nightingale (H Hering NPG x82368).jpg") },
+    photo: { credit: "Henry Lenthall, sekitar 1856", license: "Domain publik (Library of Congress)", url: "https://www.loc.gov/pictures/item/2018653939/" },
   },
   {
     slug: "leonardo-da-vinci",

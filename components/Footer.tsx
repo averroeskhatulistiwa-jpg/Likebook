@@ -38,7 +38,6 @@ export default function Footer() {
         <span>© 2026 likebook.id</span>
         <span>Sampul Vol. 01 masih versi sementara.</span>
       </div>
-      <div className="footer-word ys" aria-hidden="true" data-progress="in"><span>likebook</span></div>
     </footer>
   );
 }

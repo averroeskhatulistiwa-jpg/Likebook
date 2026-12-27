@@ -31,7 +31,7 @@ export default function Kilas() {
             </li>
           ))}
         </ul>
-        <p className="muted" style={{ maxWidth: 640, marginTop: 28 }}>Foto dipotong dan dihitamputihkan oleh likebook. Foto CC BY-SA tetap berlisensi sama.</p>
+        <p className="muted" style={{ maxWidth: 640, marginTop: 28 }}>Foto hanya dipotong oleh likebook, warnanya tidak diubah. Foto CC BY-SA tetap berlisensi sama.</p>
       </section>
     </div>
   );

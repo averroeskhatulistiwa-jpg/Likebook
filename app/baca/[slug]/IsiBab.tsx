@@ -202,7 +202,7 @@ function IsiBab({ buku, bab, alat }: { buku: Buku; bab: Bab; alat: Alat }) {
         <section className="kredit">
           <h2>Kredit Foto &amp; Catatan</h2>
           <ul>{buku.kredit.map((k) => <li key={k.ket}>{k.ket}. {k.kredit}, {k.lisensi}.</li>)}</ul>
-          <p>Foto telah diubah (hitam-putih, color grading). Foto hasil olahan dari karya CC BY-SA dirilis ulang di bawah lisensi yang sama.</p>
+          <p>Sebagian foto telah diubah (dipotong atau dihitamputihkan). Foto hasil olahan dari karya CC BY-SA dirilis ulang di bawah lisensi yang sama.</p>
           <p>Buku ini tidak berafiliasi dengan dan tidak disponsori oleh Apple Inc.</p>
         </section>
       )}

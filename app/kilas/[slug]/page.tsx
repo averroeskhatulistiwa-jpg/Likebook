@@ -27,16 +27,16 @@ export default async function KilasPage({ params }: Props) {
 
   return (
     <article>
-      <header className="khero band" data-theme="dark" data-progress="">
+      <header className="khero wrap" data-progress="">
         <div className="khero-img">
           <ViewTransition name={`potret-${f.slug}`} share="morph" default="none">
             <img src={portrait(f.slug)} alt={`Potret ${f.name}`} />
           </ViewTransition>
         </div>
-        <div className="wrap" style={{ display: "grid", gap: 20 }}>
+        <div className="khero-copy">
           <div className="crumbs"><Link href="/kilas">Kilas Tokoh</Link> <span>/</span> <span>{f.field}</span></div>
           <Split as="h1" className="ys h-xl" text={f.name} />
-          <p className="lead" data-reveal="" style={{ margin: 0, ["--d" as string]: ".35s", fontSize: "clamp(17px, 1.5vw, 22px)", maxWidth: "34ch" }}>{f.hook}</p>
+          <p className="lead" data-reveal="" style={{ margin: 0, ["--d" as string]: ".35s", maxWidth: "34ch" }}>{f.hook}</p>
           <div className="muted" data-reveal="" style={{ ["--d" as string]: ".45s" }}>{f.years}, satu menit baca</div>
         </div>
       </header>

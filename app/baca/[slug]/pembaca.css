@@ -58,10 +58,10 @@ body:has(.pb) .page-in { animation: none; transform: none; }
 .pb blockquote { margin: 1.3em 0; }
 .pb blockquote p { margin: 0; font-family: var(--judul); font-style: italic; font-size: 1.22em; line-height: 1.45; text-wrap: pretty; }
 .pb blockquote footer { margin-top: .7em; font-size: max(.8em, 14px); color: var(--redup); }
-.pb figure { margin: 0 -34px 34px; }
-.pb figure img { width: 100%; height: auto; max-height: 78dvh; object-fit: cover; object-position: 50% 25%; }
+.pb figure { margin: 0 -14px 34px; }
+.pb figure img { border-radius: 18px; width: 100%; height: auto; max-height: 78dvh; object-fit: cover; object-position: 50% 25%; }
 .pb figure.kecil img { width: 187px; margin: 0 auto; }
-.pb figcaption { padding: 10px 34px 0; font-size: 14px; line-height: 1.4; color: var(--redup); }
+.pb figcaption { padding: 10px 14px 0; font-size: 14px; line-height: 1.4; color: var(--redup); }
 
 /* Halaman khusus */
 .pb .j-jd { text-align: center; padding: 12vh 0 8vh; }

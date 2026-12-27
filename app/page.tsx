@@ -99,8 +99,8 @@ export default function Home() {
 
       {/* Penutup */}
       <section className="band" data-theme="dark">
-        <div className="wrap pad" style={{ display: "grid", gap: 28, justifyItems: "start" }}>
-          <Split className="ys h-xl" text="Mulai dari halaman pertama" />
+        <div className="wrap pad" style={{ display: "grid", gap: 20, justifyItems: "start" }}>
+          <Split className="ys h-lg" text="Mulai dari halaman pertama" />
           <div style={{ display: "grid", gap: 10, width: "100%", maxWidth: 560 }} data-reveal="">
             <p style={{ margin: 0 }}>Kami kabari saat volume baru terbit.</p>
             <WaitlistForm />
