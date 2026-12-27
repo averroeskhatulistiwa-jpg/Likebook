@@ -74,7 +74,7 @@ export default function Tentang() {
 
       {/* BABAK 1 — kenapa ada */}
       <section id="babak-1" className="chap">
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)", display: "flex", flexWrap: "wrap", gap: 48 }}>
+        <div className="wrap" style={{ paddingTop: "clamp(64px, 7vw, 104px)", paddingBottom: "clamp(56px, 6vw, 88px)", display: "flex", flexWrap: "wrap", gap: 48 }}>
           <div style={{ flex: "1 1 520px", maxWidth: 680 }}>
             <span className="chap-tag" data-reveal="">Babak 1: Mengapa kami ada</span>
             <p className="drop" data-reveal="" style={{ fontSize: 18, marginTop: 24 }}>
@@ -96,18 +96,18 @@ export default function Tentang() {
 
       {/* BABAK 2 — isi satu volume, halaman membalik */}
       <section id="babak-2" className="chap">
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)" }}>
+        <div className="wrap" style={{ paddingTop: "clamp(64px, 7vw, 104px)", paddingBottom: "clamp(56px, 6vw, 88px)" }}>
           <span className="chap-tag" data-reveal="">Babak 2: Isi satu volume</span>
-          <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Kisah, pola pikir, aksi." /></div>
+          <div style={{ margin: "14px 0 clamp(20px, 2.4vw, 32px)" }}><Split className="ys h-lg" text="Kisah, pola pikir, aksi." /></div>
           <div className="spread">
             {[
               ["", "1", "Kisahnya", "Hidup sang tokoh dalam delapan babak.", "Prolog sampai Babak 8"],
               ["", "2", "Pola pikirnya", "Cara berpikir yang membuatnya berbeda.", "Sorotan tiap babak"],
               ["", "3", "Aksimu", "Langkah kecil untuk minggu ini.", "Hal. 70–76 di Vol. 01"],
             ].map(([, no, t, desc, pg], i) => (
-              <div key={no} className="leaf spot" data-reveal="flip" style={d(i * 0.22)}>
+              <div key={no} className="leaf" data-reveal="" style={d(i * 0.22)}>
                 <span className="no">{no}</span>
-                <h3 className="ys" style={{ fontSize: 30 }}>{t}</h3>
+                <h3 className="ys h-md">{t}</h3>
                 <p style={{ margin: 0, fontSize: 15 }}>{desc}</p>
                 <span className="pg">{pg}</span>
               </div>
@@ -119,10 +119,10 @@ export default function Tentang() {
 
       {/* BABAK 3 — rak buku */}
       <section id="babak-3" className="chap">
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)" }}>
+        <div className="wrap" style={{ paddingTop: "clamp(64px, 7vw, 104px)", paddingBottom: "clamp(56px, 6vw, 88px)" }}>
           <span className="chap-tag" data-reveal="">Babak 3: Rak buku</span>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16, margin: "14px 0 36px" }}>
-            <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Satu rak, banyak cara jadi hebat." /></div>
+            <div style={{ margin: "14px 0 clamp(20px, 2.4vw, 32px)" }}><Split className="ys h-lg" text="Satu rak, banyak cara jadi hebat." /></div>
           </div>
           <div className="shelf">
             {shelf.map((b, i) => (
@@ -140,10 +140,10 @@ export default function Tentang() {
 
       {/* KLIMAKS — fakta dicek */}
       <section id="klimaks" className="chap invert">
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "flex-end" }}>
+        <div className="wrap" style={{ paddingTop: "clamp(64px, 7vw, 104px)", paddingBottom: "clamp(56px, 6vw, 88px)", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "flex-end" }}>
           <div style={{ flex: "1 1 380px" }}>
             <span className="chap-tag" data-reveal="">Klimaks: Fakta dicek</span>
-            <div className="ys" style={{ fontSize: "clamp(120px,20vw,260px)", lineHeight: 1, margin: "18px 0 24px", fontVariantNumeric: "lining-nums" }}>
+            <div className="ys" style={{ fontSize: "clamp(44px,5vw,68px)", lineHeight: 1, margin: "18px 0 24px", fontVariantNumeric: "lining-nums" }}>
               <span data-count="36">0</span><span className="fn">1 2 3</span>
             </div>
             <p data-reveal="" style={{ fontSize: 16, maxWidth: 440 }}>klaim di Vol. 01 kami cek ke sumbernya. Tujuh yang keliru sudah kami betulkan.</p>
@@ -161,10 +161,10 @@ export default function Tentang() {
 
       {/* BAGIAN AKSI — interaktif */}
       <section id="aksi" className="chap" style={{ background: "var(--surface-2)" }}>
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
+        <div className="wrap" style={{ paddingTop: "clamp(64px, 7vw, 104px)", paddingBottom: "clamp(56px, 6vw, 88px)", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
           <div style={{ flex: "1 1 380px" }}>
             <span className="chap-tag" data-reveal="">Bagian Aksi</span>
-            <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Coba sekarang." /></div>
+            <div style={{ margin: "14px 0 clamp(20px, 2.4vw, 32px)" }}><Split className="ys h-lg" text="Coba sekarang." /></div>
           </div>
           <div style={{ flex: "1 1 380px" }} data-reveal="zoom"><Tasks /></div>
         </div>
@@ -173,13 +173,13 @@ export default function Tentang() {
 
       {/* CATATAN KAKI — istilah untuk pemula */}
       <section id="catatan" className="chap">
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)" }}>
+        <div className="wrap" style={{ paddingTop: "clamp(64px, 7vw, 104px)", paddingBottom: "clamp(56px, 6vw, 88px)" }}>
           <span className="chap-tag" data-reveal="">Catatan kaki</span>
-          <div style={{ margin: "14px 0 clamp(28px, 4vw, 60px)" }}><Split className="ys h-lg" text="Istilah singkat." /></div>
+          <div style={{ margin: "14px 0 clamp(20px, 2.4vw, 32px)" }}><Split className="ys h-lg" text="Istilah singkat." /></div>
           <dl style={{ margin: 0, display: "grid", gap: 0 }}>
             {FAQ.map(([k, v], i) => (
               <div key={k} data-reveal="" style={{ ...d(i * 0.06), display: "grid", gridTemplateColumns: "minmax(110px, 200px) 1fr", gap: 20, padding: "24px 0", borderTop: "1px solid var(--line)" }}>
-                <dt className="ys" style={{ fontSize: 26 }}>{k}</dt>
+                <dt className="ys" style={{ fontSize: 20 }}>{k}</dt>
                 <dd style={{ margin: 0, fontSize: 15 }}>{v}</dd>
               </div>
             ))}
@@ -190,7 +190,7 @@ export default function Tentang() {
 
       {/* PENUTUP */}
       <section id="tunggu" className="chap">
-        <div className="wrap" style={{ paddingTop: "clamp(88px, 11vw, 170px)", paddingBottom: "clamp(72px, 8vw, 130px)", textAlign: "center", display: "grid", justifyItems: "center", gap: 20 }}>
+        <div className="wrap" style={{ paddingTop: "clamp(64px, 7vw, 104px)", paddingBottom: "clamp(56px, 6vw, 88px)", textAlign: "center", display: "grid", justifyItems: "center", gap: 20 }}>
           <span className="chap-tag" data-reveal="">Tamat?</span>
           <Split className="ys h-xl" text="Belum. Ini baru mulai." />
           <div data-reveal="" style={{ ...d(0.15), display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>

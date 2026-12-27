@@ -6,7 +6,6 @@ import Cover from "@/components/Cover";
 import FigureCard from "@/components/FigureCard";
 import Split from "@/components/Split";
 import WaitlistForm from "@/components/WaitlistForm";
-import WordPortrait from "@/components/home/WordPortrait";
 
 const d = (s: number) => ({ ["--d" as string]: `${s}s` });
 const MANIFESTO = "Tidak ada yang lahir hebat. Cara berpikir hebat bisa dipelajari.".split(" ");
@@ -17,26 +16,29 @@ export default function Home() {
 
   return (
     <>
-      {/* Pembuka */}
-      <section className="hero band" data-theme="dark">
+      {/* Pembuka: tenang, satu pesan, satu buku */}
+      <section className="hero" data-tilt-area="">
         <div className="wrap hero-in">
           <div className="hero-copy">
             <Split as="h1" className="ys h-xl" text="Belajar dari mereka yang mengubah dunia" />
-            <p className="lead" data-reveal="" style={{ ...d(0.45), margin: 0 }}>
+            <p className="lead" data-reveal="" style={{ ...d(0.35), margin: 0 }}>
               E-book biografi singkat yang bisa langsung kamu praktikkan.
             </p>
-            <div className="hero-actions" data-reveal="" style={d(0.6)}>
-              <Link href={`/produk/${p.slug}`} className="btn btn-primary">Mulai dari Vol. 01 <span className="arr">→</span></Link>
-              <Link href="/kilas" className="btn">Belajar gratis</Link>
+            <div className="hero-actions" data-reveal="" style={d(0.5)}>
+              <Link href={`/produk/${p.slug}`} className="btn btn-primary">Lihat Vol. 01 <span className="arr">→</span></Link>
+              <Link href="/kilas" className="link">Belajar gratis</Link>
             </div>
           </div>
-          <WordPortrait />
+          <Link href={`/produk/${p.slug}`} className="hero-book" data-reveal="" style={d(0.25)}>
+            <Cover product={p} />
+            <span className="muted">{p.figure}, mulai {rupiah(from)}</span>
+          </Link>
         </div>
       </section>
 
       {/* Pernyataan: menyala kata demi kata */}
-      <section className="mani" data-progress="pin">
-        <div className="mani-stick wrap">
+      <section className="mani" data-progress="in">
+        <div className="wrap">
           <p className="ys big" style={{ ["--n" as string]: MANIFESTO.length }}>
             {MANIFESTO.map((w, i) => <Fragment key={i}><span style={{ ["--i" as string]: i }}>{w} </span>{w.endsWith(".") && <br />}</Fragment>)}
           </p>
@@ -58,88 +60,24 @@ export default function Home() {
       </section>
 
       {/* Isi satu volume */}
-      <section className="anat" data-progress="pin" data-steps="3" data-step="0">
-        <div className="anat-stick wrap">
-          <div className="anat-in">
-            <div className="anat-steps">
-              {[
-                ["Kisahnya", "Hidup sang tokoh dalam delapan babak pendek."],
-                ["Pola pikirnya", "Cara berpikir yang membuatnya berbeda."],
-                ["Aksimu", "Langkah kecil untuk minggu ini."],
-              ].map(([t, b]) => (
-                <div key={t} className="anat-step"><h3 className="ys">{t}</h3><div><p>{b}</p></div></div>
-              ))}
-            </div>
-            <div className="leafs" aria-hidden="true">
-              <div className="leafp">
-                <div className="pg"><span>Kisah</span><span>{p.figure}</span></div>
-                <ol>
-                  {[["1971", "Dikenalkan kepada Steve Wozniak"], ["1976", "Memulai Apple di Los Altos"], ["1985", "Keluar dari Apple"], ["1997", "Kembali, lalu memangkas produk"], ["2007", "Memperkenalkan iPhone"]].map(([y, t]) => <li key={y}><b>{y}</b><span>{t}</span></li>)}
-                </ol>
-              </div>
-              <div className="leafp">
-                <div className="pg"><span>Pola pikir</span><span>{p.figure}</span></div>
-                <p className="ys" style={{ margin: 0, fontSize: "clamp(19px, 2.5vw, 38px)", lineHeight: 1.25 }}>Fokus bukan soal bekerja lebih keras. Fokus adalah <mark>memilih apa yang tidak dikerjakan.</mark></p>
-              </div>
-              <div className="leafp">
-                <div className="pg"><span>Bagian Aksi</span><span>Minggu ini</span></div>
-                <div>
-                  {["Tulis semua hal yang sedang kamu kerjakan.", "Lingkari dua yang paling penting.", "Tunda satu hal lain, tanpa rasa bersalah."].map((t, i) => (
-                    <div key={t} className="tick" style={{ ["--i" as string]: i }}>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="11" /><path d="m7 12.500 3.500 3.500L17 9" /></svg>
-                      <span>{t}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Volume pertama */}
-      <section className="band" style={{ background: "var(--surface-2)" }} data-tilt-area="">
-        <div className="wrap pad feat">
-          <div data-reveal="" style={{ display: "grid" }}><Cover product={p} /></div>
-          <div style={{ display: "grid", gap: 28, justifyItems: "start" }}>
-            <p style={{ margin: 0 }} data-reveal="">Volume pertama</p>
-            <Split className="ys h-lg" text={`${p.title}`} />
-            <p className="lead" style={{ margin: 0 }} data-reveal="">{p.subtitle}</p>
-            <div className="stats" style={{ width: "100%" }} data-reveal="">
-              <div className="stat"><b><span data-count={p.pages}>0</span></b>halaman visual</div>
-              <div className="stat"><b><span data-count="8">0</span></b>babak kisah</div>
-              <div className="stat"><b><span data-count="36">0</span></b>klaim dicek</div>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center" }} data-reveal="">
-              <Link href={`/produk/${p.slug}`} className="btn btn-primary">Lihat bukunya <span className="arr">→</span></Link>
-              <span className="price-tag">mulai {rupiah(from)}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Alasan: kartu bertumpuk */}
-      <section className="wrap pad">
-        <Split className="ys h-lg" text="Biografi yang selesai kamu baca" />
-        <div className="stack" style={{ marginTop: "clamp(36px, 5vw, 80px)" }}>
+      <section className="wrap pad duo">
+        <Split className="ys h-lg" text="Isi satu buku" />
+        <dl className="isi">
           {[
-            ["36", "Faktanya sudah dicek", "Klaim penting kami telusuri ke sumbernya."],
-            ["76", "76 halaman visual", "Seperti majalah: banyak foto, sedikit teks."],
-            ["10", "Sepuluh menit sehari", "Babaknya pendek, mudah dicicil."],
-          ].map(([n, t, b], i) => (
-            <article key={n} className="stack-card spot" style={{ ["--i" as string]: i }}>
-              <div><h3 className="ys h-md">{t}</h3><p className="lead" style={{ margin: 0 }}>{b}</p></div>
-              <div className="huge ys" aria-hidden="true">{n}</div>
-            </article>
+            ["Kisahnya", "Hidup sang tokoh dalam babak pendek."],
+            ["Pola pikirnya", "Cara berpikir yang membuatnya berbeda."],
+            ["Aksimu", "Langkah kecil untuk minggu ini."],
+          ].map(([t, b], i) => (
+            <div key={t} data-reveal="" style={d(i * 0.1)}><dt className="ys h-md">{t}</dt><dd>{b}</dd></div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* Daftar volume */}
-      <section id="koleksi" className="wrap" style={{ paddingBottom: "clamp(88px, 12vw, 190px)" }}>
-        <div className="rail-head" style={{ marginBottom: "clamp(28px, 4vw, 60px)" }}>
-          <Split className="ys h-lg" text="Satu rak, banyak cara jadi hebat" />
-          <Link href="/jelajahi" className="link">Buka koleksi <span className="arr">→</span></Link>
+      <section id="koleksi" className="wrap pad duo" style={{ paddingTop: 0 }}>
+        <div className="duo-head">
+          <Split className="ys h-lg" text="Koleksi" />
+          <Link href="/jelajahi" className="link">Lihat semua <span className="arr">→</span></Link>
         </div>
         <ol className="vols">
           <li className="vol" data-reveal=""><Link href={`/produk/${p.slug}`}><span>{p.volume}</span><span className="ys">{p.figure}</span><span>mulai {rupiah(from)}</span></Link></li>
@@ -150,9 +88,9 @@ export default function Home() {
       </section>
 
       {/* Cara beli */}
-      <section id="cara" className="wrap" style={{ paddingBottom: "clamp(88px, 12vw, 190px)" }}>
+      <section id="cara" className="wrap pad" style={{ paddingTop: 0 }}>
         <Split className="ys h-lg" text="Cara belinya mudah" />
-        <ol className="steps" style={{ marginTop: "clamp(28px, 4vw, 60px)" }}>
+        <ol className="steps" style={{ marginTop: "clamp(24px, 3vw, 40px)" }}>
           {[["Pilih tokoh", "Buka koleksi."], ["Bayar", "QRIS, dompet digital, atau bank."], ["Baca", "Langsung di Perpustakaanku."], ["Praktikkan", "Kerjakan Bagian Aksi."]].map(([t, b], i) => (
             <li key={t} data-reveal="" style={d(i * 0.12)}><h3 className="ys">{t}</h3><p style={{ margin: "10px 0 0" }}>{b}</p></li>
           ))}
@@ -161,7 +99,7 @@ export default function Home() {
 
       {/* Penutup */}
       <section className="band" data-theme="dark">
-        <div className="wrap pad" style={{ display: "grid", gap: "clamp(32px, 4vw, 64px)", justifyItems: "start" }}>
+        <div className="wrap pad" style={{ display: "grid", gap: 28, justifyItems: "start" }}>
           <Split className="ys h-xl" text="Mulai dari halaman pertama" />
           <div style={{ display: "grid", gap: 10, width: "100%", maxWidth: 560 }} data-reveal="">
             <p style={{ margin: 0 }}>Kami kabari saat volume baru terbit.</p>

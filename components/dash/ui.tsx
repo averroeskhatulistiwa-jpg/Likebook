@@ -7,7 +7,7 @@ export function Head({ title, sub, children }: { title: string; sub?: string; ch
   return (
     <div className="dash-head">
       <div>
-        <h1 className="ys" style={{ fontSize: "clamp(32px, 3.6vw, 56px)", lineHeight: 1.05, letterSpacing: "-.015em" }}>{title}</h1>
+        <h1 className="ys" style={{ fontSize: "clamp(26px, 2.2vw, 34px)", lineHeight: 1.2, letterSpacing: "-.015em" }}>{title}</h1>
         {sub && <p className="muted" style={{ margin: "10px 0 0", fontSize: 14 }}>{sub}</p>}
       </div>
       {children && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>{children}</div>}

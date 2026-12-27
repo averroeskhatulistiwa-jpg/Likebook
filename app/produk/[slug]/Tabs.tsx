@@ -33,7 +33,7 @@ export default function Tabs({ product }: { product: Product }) {
           <dl style={{ margin: 0 }}>
             {product.faq.map((f) => (
               <div key={f.q} style={{ padding: "18px 0", borderBottom: "1px solid var(--line)" }}>
-                <dt className="ys" style={{ fontSize: 23 }}>{f.q}</dt><dd style={{ margin: "6px 0 0", maxWidth: "60ch" }}>{f.a}</dd>
+                <dt className="ys" style={{ fontSize: 19 }}>{f.q}</dt><dd style={{ margin: "6px 0 0", maxWidth: "60ch" }}>{f.a}</dd>
               </div>
             ))}
           </dl>
