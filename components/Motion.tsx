@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation";
 // - [data-progress=pin]  : --p dihitung selama bagian "menempel" (position: sticky); "in" = sampai terlihat utuh; "read" = garis baca
 // - [data-steps="3"]     : bersama data-progress, mengisi data-step (0, 1, 2)
 // - .spot, [data-tilt]   : kotak yang merespons kursor
-const NO_SMOOTH = ["/dashboard", "/baca"];
+const NO_SMOOTH = ["/dashboard", "/baca", "/app"];
 
 export default function Motion() {
   const path = usePathname();

@@ -1,6 +1,6 @@
 /* Rak buku. Warna & font ikut toko; font e-book hanya dipakai di layar baca. */
 .rak { --akrilik: #f28c1e; --judul: var(--font-serif), Georgia, serif; --teks: var(--font-teks); --garis-rak: color-mix(in srgb, var(--fg) 20%, transparent); --redup-rak: color-mix(in srgb, var(--fg) 68%, var(--bg));
-  position: relative; max-width: 1180px; margin: 0 auto; padding: 36px 24px 90px; font-family: var(--teks); font-size: 15px; line-height: 1.55; }
+  position: relative; max-width: 1180px; margin: 0 auto; padding: 28px 0 0; font-family: var(--teks); font-size: 15px; line-height: 1.55; }
 .rak button, .rak input { font: inherit; color: inherit; letter-spacing: 0; }
 .rak button { cursor: pointer; background: none; border: 0; padding: 0; }
 .rak :focus-visible { outline: 2px solid var(--akrilik); outline-offset: 3px; }
@@ -56,7 +56,7 @@
 .s4 { background: linear-gradient(135deg, transparent 50%, #1f4fd1 50.4%) #d9e2f4; }
 .s5 { background: radial-gradient(circle at 50% 64%, #d8452e 24%, transparent 24.6%) #fff; }
 
-.rak-tambah { position: sticky; z-index: 2; bottom: 24px; display: flex; align-items: center; justify-content: center; width: 168px; height: 54px; margin: 40px auto 0; border-radius: 99px; background: var(--fg); color: var(--bg); font-family: var(--judul); font-size: 15px; text-decoration: none; box-shadow: 0 0 0 5px var(--bg); transition: scale .25s; }
+.rak-tambah { display: flex; align-items: center; justify-content: center; width: 168px; height: 54px; margin: 40px auto 0; border-radius: 99px; background: var(--fg); color: var(--bg); font-family: var(--judul); font-size: 15px; text-decoration: none; transition: scale .25s; }
 .rak-tambah:hover { scale: 1.04; }
 
 /* Detail buku */

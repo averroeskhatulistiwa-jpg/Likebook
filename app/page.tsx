@@ -26,7 +26,7 @@ export default function Home() {
             </p>
             <div className="hero-actions" data-reveal="" style={d(0.5)}>
               <Link href={`/produk/${p.slug}`} className="btn btn-primary">Lihat Vol. 01 <span className="arr">→</span></Link>
-              <Link href="/kilas" className="link">Belajar gratis</Link>
+              <Link href="/app" className="link">Dengar gratis</Link>
             </div>
           </div>
           <Link href={`/produk/${p.slug}`} className="hero-book" data-reveal="" style={d(0.25)}>
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="rail-stick">
           <div className="wrap rail-head">
             <Split className="ys h-lg" text="Kenalan dulu, gratis" />
-            <Link href="/kilas" className="link">Lihat semua kilas <span className="arr">→</span></Link>
+            <Link href="/app" className="link">Buka aplikasi <span className="arr">→</span></Link>
           </div>
           <div className="rail-track" data-lenis-prevent-touch="">
             {figures.map((f) => <FigureCard key={f.slug} f={f} />)}
