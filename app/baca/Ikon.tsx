@@ -12,11 +12,26 @@ const jalur = {
   tutup: "M6 6l12 12M18 6L6 18",
   main: "M8 5.5v13l10.5-6.5z",
   jeda: "M8.5 5.5v13M15.5 5.5v13",
+  telinga: "M4.5 15v-3a7.5 7.5 0 0115 0v3M4.5 14h2.7v6H6a1.5 1.5 0 01-1.5-1.5zM19.5 14h-2.7v6H18a1.5 1.5 0 001.5-1.5z",
+  buku: "M5 4.5h11a3 3 0 013 3V20H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11",
+  baris: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  lirik: "M4.5 5h15v11h-8l-4 3.5V16h-3zM8.5 9h7M8.5 12h4.5",
+  rumah: "M4 11.5L12 4l8 7.5V20h-5.5v-5.5h-5V20H4z",
+  cari: "M10.5 4.5a6 6 0 100 12 6 6 0 000-12zM15 15l5 5",
+  rak: "M5 4v16M9.5 4v16M13.5 5l4.5 15M3 20h18",
+  toko: "M4.5 9h15l-1 11h-13zM8.5 9V8a3.5 3.5 0 017 0v1",
+  mundur: "M5 8a8.5 8.5 0 11-1.5 4.5M5 3.5V8h4.5",
+  maju: "M19 8a8.5 8.5 0 101.5 4.5M19 3.5V8h-4.5",
+  sebelum: "M18 6v12l-9-6zM6 6v12",
+  sesudah: "M6 6v12l9-6zM18 6v12",
+  bulan: "M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z",
 } as const;
+
+const PENUH = new Set<string>(["main", "sebelum", "sesudah"]);
 
 export default function Ikon({ nama, besar = 20 }: { nama: keyof typeof jalur; besar?: number }) {
   return (
-    <svg width={besar} height={besar} viewBox="0 0 24 24" fill={nama === "main" ? "currentColor" : "none"} stroke="currentColor"
+    <svg width={besar} height={besar} viewBox="0 0 24 24" fill={PENUH.has(nama) ? "currentColor" : "none"} stroke="currentColor"
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={jalur[nama]} />
     </svg>

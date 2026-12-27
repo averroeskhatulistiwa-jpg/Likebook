@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Footer() {
   const path = usePathname();
-  if (path.startsWith("/dashboard") || path.startsWith("/baca")) return null;
+  if (["/dashboard", "/baca", "/app", "/perpustakaan"].some((x) => path.startsWith(x))) return null;
   return (
     <footer className="footer band">
       <div className="wrap footer-cols">
@@ -21,7 +21,7 @@ export default function Footer() {
         <div>
           <span className="lbl">Belajar</span>
           <ul>
-            <li><Link href="/kilas">Kilas Tokoh</Link></li>
+            <li><Link href="/app">Baca & Dengar</Link></li>
             <li><Link href="/tentang">Tentang likebook</Link></li>
             <li><Link href="/tentang#klimaks">Cara kami mengecek fakta</Link></li>
           </ul>
@@ -29,7 +29,7 @@ export default function Footer() {
         <div>
           <span className="lbl">Lainnya</span>
           <ul>
-            <li><Link href="/kilas#kredit">Kredit foto</Link></li>
+            <li><Link href="/app/kredit">Kredit foto</Link></li>
             <li><Link href="/dashboard" prefetch={false}>Dashboard penjual</Link></li>
           </ul>
         </div>

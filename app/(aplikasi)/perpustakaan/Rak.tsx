@@ -6,7 +6,7 @@ import { bacaLokal, hapusUnduhan, jejakKosong, kunciJejak, useOnline, useUnduhan
 import { comingSoon, getProduct, products, rupiah, type Product } from "@/lib/data";
 import { isEmail } from "@/lib/store";
 import { useStoreData } from "@/lib/useStore";
-import Ikon, { Cincin } from "../baca/Ikon";
+import Ikon, { Cincin } from "@/app/baca/Ikon";
 
 const TAB = ["Rak", "Pesanan", "Akun"] as const;
 

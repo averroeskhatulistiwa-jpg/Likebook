@@ -2,44 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Bab } from "@/lib/buku";
-
-type Potong = { kunci: string; teks: string; bahasa: "id" | "en" };
-
-/** Pecah paragraf jadi kalimat. Dipakai untuk teks di layar DAN suara, supaya sorotannya selalu pas. */
-export function kalimat(teks: string): string[] {
-  if (typeof Intl === "undefined" || !("Segmenter" in Intl)) return [teks];
-  return Array.from(new Intl.Segmenter("id", { granularity: "sentence" }).segment(teks), (s) => s.segment);
-}
-
-function naskahSuara(bab: Bab): Potong[] {
-  return bab.isi.flatMap((h) => {
-    const p: Potong[] = [{ kunci: `${h.n}-j:0`, teks: h.judul, bahasa: "id" }];
-    h.blok.forEach((b, i) => {
-      const id = `${h.n}-${i}`;
-      if (b.t === "p") kalimat(b.isi).forEach((k, j) => p.push({ kunci: `${id}:${j}`, teks: k, bahasa: "id" }));
-      if (b.t === "kutip") p.push({ kunci: `${id}:0`, teks: b.isi, bahasa: "en" });
-      if (b.t === "ol") b.isi.forEach((k, j) => p.push({ kunci: `${id}:${j}`, teks: k, bahasa: "id" }));
-      if (b.t === "waktu") b.isi.forEach(([a, k], j) => p.push({ kunci: `${id}:${j}`, teks: `${a}. ${k}`, bahasa: "id" }));
-    });
-    return p;
-  });
-}
-
-async function daftarSuara(): Promise<SpeechSynthesisVoice[]> {
-  const s = window.speechSynthesis;
-  if (s.getVoices().length) return s.getVoices();
-  await new Promise<void>((ok) => {
-    s.addEventListener("voiceschanged", () => ok(), { once: true });
-    setTimeout(ok, 1500);
-  });
-  return s.getVoices();
-}
-
-function pilih(suara: SpeechSynthesisVoice[], bahasa: "id" | "en") {
-  const cocok = suara.filter((v) => new RegExp(bahasa === "id" ? "^(id|in)\\b" : "^en\\b", "i").test(v.lang.replace("_", "-")));
-  const lokal = cocok.find((v) => v.localService);
-  return navigator.onLine ? (lokal ?? cocok[0]) : lokal; // offline: hanya suara yang tertanam di perangkat
-}
+import { daftarSuara, naskahSuara, pilihSuara } from "@/lib/suara";
 
 /** Mode Dengar: buku dibacakan suara perangkat, kalimatnya menyala, lalu lanjut sendiri ke bab berikutnya. */
 export function useDengar({ bab, laju, mulaiDari, babHabis }: {
@@ -75,8 +38,8 @@ export function useDengar({ bab, laju, mulaiDari, babHabis }: {
     window.speechSynthesis.cancel();
     const suara = await daftarSuara();
     if (nomor !== giliran.current) return;
-    const id = pilih(suara, "id");
-    const en = pilih(suara, "en");
+    const id = pilihSuara(suara, "id");
+    const en = pilihSuara(suara, "en");
     if (!id) {
       setStatus("mati");
       setPesan("Perangkat ini belum punya suara Bahasa Indonesia. Tambahkan di pengaturan Text-to-speech HP kamu.");
@@ -98,7 +61,7 @@ export function useDengar({ bab, laju, mulaiDari, babHabis }: {
       u.voice = p.bahasa === "en" ? en! : id;
       u.lang = u.voice.lang;
       u.rate = terkini.current.laju;
-      u.onend = () => jalan(i + 1);
+      u.onend = () => setTimeout(() => jalan(i + 1), p.jeda ?? 0);
       u.onerror = () => { if (nomor === giliran.current) { setStatus("jeda"); setPesan("Suara berhenti. Tekan putar untuk lanjut."); } };
       sorot(p.kunci);
       window.speechSynthesis.speak(u);

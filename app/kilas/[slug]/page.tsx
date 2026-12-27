@@ -34,10 +34,10 @@ export default async function KilasPage({ params }: Props) {
           </ViewTransition>
         </div>
         <div className="khero-copy">
-          <div className="crumbs"><Link href="/kilas">Kilas Tokoh</Link> <span>/</span> <span>{f.field}</span></div>
+          <div className="crumbs"><Link href="/app">Baca & Dengar</Link> <span>/</span> <span>{f.field}</span></div>
           <Split as="h1" className="ys h-xl" text={f.name} />
           <p className="lead" data-reveal="" style={{ margin: 0, ["--d" as string]: ".35s", maxWidth: "34ch" }}>{f.hook}</p>
-          <div className="muted" data-reveal="" style={{ ["--d" as string]: ".45s" }}>{f.years}, satu menit baca</div>
+          <div className="muted" data-reveal="" style={{ ["--d" as string]: ".45s" }}>{f.years}, satu menit baca. <Link href={`/app/${f.product ?? f.slug}`}>Dengar saja</Link></div>
         </div>
       </header>
 

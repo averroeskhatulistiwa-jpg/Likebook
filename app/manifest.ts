@@ -5,9 +5,9 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "likebook",
     short_name: "likebook",
-    description: "Rak e-book biografi kamu, bisa dibaca tanpa internet.",
+    description: "Baca dan dengar kisah tokoh dunia.",
     lang: "id",
-    start_url: "/perpustakaan",
+    start_url: "/app",
     display: "standalone",
     background_color: "#0a0a0a",
     theme_color: "#0a0a0a",

@@ -10,7 +10,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
   { href: "/jelajahi", label: "Koleksi" },
-  { href: "/kilas", label: "Kilas Tokoh" },
+  { href: "/app", label: "Baca & Dengar" },
   { href: "/tentang", label: "Tentang" },
 ];
 
@@ -30,10 +30,10 @@ export default function Nav() {
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", out); };
   }, [open]);
 
-  if (path.startsWith("/dashboard") || path.startsWith("/baca")) return null;
+  if (["/dashboard", "/baca", "/app", "/perpustakaan"].some((x) => path.startsWith(x))) return null;
   const close = () => setOpen(false);
   return (
-    <nav ref={ref} className={`nav ${open ? "open" : ""} ${path.startsWith("/perpustakaan") ? "solid" : ""}`} aria-label="Navigasi utama">
+    <nav ref={ref} className={`nav ${open ? "open" : ""}`} aria-label="Navigasi utama">
       <div className="nav-in wrap">
         <Link href="/" className="logo ys" onClick={close}>likebook</Link>
         <div className="nav-links">

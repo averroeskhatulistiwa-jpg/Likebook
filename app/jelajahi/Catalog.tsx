@@ -112,7 +112,7 @@ export default function Catalog({ initialQ }: { initialQ: string }) {
           <section>
             <div className="rail-head" style={{ marginBottom: 28 }}>
               <h2 className="ys h-md" data-reveal="">Baca gratis dulu di Kilas Tokoh</h2>
-              <Link href="/kilas" className="link">Semua kilas <span className="arr">→</span></Link>
+              <Link href="/app" className="link">Baca atau dengar <span className="arr">→</span></Link>
             </div>
             <div className="grid grid-4">
               {free.slice(0, 4).map((f) => <FigureCard key={f.slug} f={f} />)}

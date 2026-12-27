@@ -155,8 +155,6 @@ p { text-wrap: pretty; }
 
 /* ===== 4. Navigasi ===== */
 .nav { position: sticky; top: 0; z-index: 60; height: var(--nav-h); margin-bottom: calc(var(--nav-h) * -1); color: var(--fg); transition: transform .6s var(--ease), color .4s; view-transition-name: site-nav; }
-/* Halaman tanpa pembuka penuh: menu mengambil ruangnya sendiri */
-.nav.solid { margin-bottom: 0; }
 .nav::before { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: 0; border-bottom: 1px solid var(--line); transition: opacity .4s, background-color .4s; }
 html[data-top="0"] .nav::before, .nav.open::before { opacity: 1; }
 html[data-dir="down"] .nav:not(.open):not(:focus-within) { transform: translateY(-101%); }
@@ -317,14 +315,7 @@ html[data-dir="down"] .nav:not(.open):not(:focus-within) { transform: translateY
 @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
 
 /* ===== 8. Kilas Tokoh ===== */
-.kgrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(14px, 1.6vw, 26px); }
-.kgrid > * { grid-column: span 4; }
-.kgrid .fig { width: 100%; height: auto; aspect-ratio: 4 / 5; max-width: none; }
-.kgrid > :nth-child(5n+1) { grid-column: span 6; } .kgrid > :nth-child(5n+2) { grid-column: span 6; }
-.kgrid > :nth-child(5n+1) .fig, .kgrid > :nth-child(5n+2) .fig { aspect-ratio: 6 / 5.4; }
-@media (max-width: 860px) { .kgrid > * { grid-column: span 6 !important; } .kgrid .fig { aspect-ratio: 4 / 5 !important; } .kgrid .fig-more { display: none; } }
-@media (max-width: 520px) { .kgrid > * { grid-column: 1 / -1 !important; } .kgrid .fig-more { display: grid; } }
-.khero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: clamp(28px, 7vw, 120px); padding-top: calc(var(--nav-h) + clamp(24px, 4vw, 56px)); padding-bottom: clamp(24px, 3vw, 40px); }
+@media (max-width: 860px) { @media (max-width: 520px) { .khero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: clamp(28px, 7vw, 120px); padding-top: calc(var(--nav-h) + clamp(24px, 4vw, 56px)); padding-bottom: clamp(24px, 3vw, 40px); }
 .khero-copy { display: grid; gap: 18px; }
 .khero-img { order: 2; aspect-ratio: 4 / 5; max-height: 72svh; justify-self: end; max-width: 100%; border-radius: var(--r-foto); overflow: hidden; background: var(--surface-2); }
 .khero-img img { width: 100%; height: 100%; object-fit: cover; }

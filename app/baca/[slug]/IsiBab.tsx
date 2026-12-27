@@ -4,7 +4,7 @@ import { memo, useEffect, useState } from "react";
 import type { Bab, Blok, Buku, Foto, Halaman } from "@/lib/buku";
 import type { JejakAksi, Titik } from "@/lib/baca";
 import Ikon from "../Ikon";
-import { kalimat } from "./useDengar";
+import { kalimat } from "@/lib/suara";
 
 type Alat = {
   titik: Set<string>;
