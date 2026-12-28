@@ -12,7 +12,7 @@ export type Rekaman = { mp3: string; waktu: string; detik: number };
 const V1 = "/audio/think-different-steve-jobs";
 export const rekaman: Record<string, Record<string, Rekaman>> = {
   "think-different-steve-jobs": {
-    prolog: { mp3: `${V1}/prolog.mp3`, waktu: `${V1}/prolog.json`, detik: 309.52 },
+    prolog: { mp3: `${V1}/prolog.mp3`, waktu: `${V1}/prolog.json`, detik: 288.04 },
   },
 };
 
