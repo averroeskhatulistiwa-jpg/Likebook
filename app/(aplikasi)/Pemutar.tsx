@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ambilBuku, bukuTersimpan } from "@/lib/baca";
 import { catatDengar, jejakDengar } from "@/lib/dengar";
 import { episodeKilas, gambarBab, getKarya, type Episode, type Karya } from "@/lib/karya";
-import { rekaman, type Waktu } from "@/lib/rekaman";
+import { ambilWaktu, cariKalimat, rekaman } from "@/lib/rekaman";
 import { daftarSuara, lamaPotong, naskahSuara, pilihSuara, type Potong } from "@/lib/suara";
 
 /** kunci = bab berikutnya belum terbuka, tamat = semua bab sudah selesai. */
@@ -55,11 +55,9 @@ async function muatEpisode(k: Karya): Promise<Episode[]> {
   const buku = (!navigator.onLine && (await bukuTersimpan(k.slug).catch(() => null))) || (await ambilBuku(k.slug));
   return buku.bab.map((b) => {
     const r = rekaman[k.slug]?.[b.id];
-    return { id: b.id, label: b.label, judul: r?.judul ?? b.judul, gambar: gambarBab(k.slug, b.id), antre: naskahSuara(b), detik: r?.detik };
+    return { id: b.id, label: b.label, judul: b.judul, gambar: gambarBab(k.slug, b.id), antre: naskahSuara(b), detik: r?.detik };
   });
 }
-
-const cariKalimat = (mulai: number[], detik: number) => Math.max(0, mulai.findLastIndex((m) => m <= detik + 0.05));
 
 export function PemutarProvider({ children }: { children: ReactNode }) {
   const [k, setK] = useState<Keadaan>(awal);
@@ -78,7 +76,6 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
   const mulaiUcap = useRef(0);
   const audio = useRef<HTMLAudioElement | null>(null);
   const simpanan = useRef(new Map<string, Promise<Episode[]>>());
-  const waktuRekaman = useRef(new Map<string, Waktu>());
 
   const ubah = useCallback((isi: Partial<Keadaan>) => { kini.current = { ...kini.current, ...isi }; setK(kini.current); }, []);
   const keDetik = useCallback((d: number) => { posisi.current = d; setDetik(d); }, []);
@@ -167,12 +164,7 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
     let total = 0;
     if (rek) {
       try {
-        let w = waktuRekaman.current.get(rek.waktu);
-        if (!w) {
-          const r = await fetch(rek.waktu);
-          if (!r.ok) throw new Error(rek.waktu);
-          waktuRekaman.current.set(rek.waktu, (w = (await r.json()) as Waktu));
-        }
+        const w = await ambilWaktu(rek);
         if (nomor !== giliran.current) return;
         baris = w.kalimat.map(([, teks], j) => ({ kunci: `r:${j}`, teks, bahasa: "id" }));
         mulai = w.kalimat.map(([m]) => m);

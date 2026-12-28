@@ -18,7 +18,7 @@ body:has(.pb) .page-in { animation: none; transform: none; }
 .pb h1, .pb h2 { font-family: var(--judul); font-weight: 700; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
 .pb .angka { font-variant-numeric: tabular-nums; }
 
-.pb .bulat { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; color: inherit; }
+.pb .bulat { width: 44px; height: 44px; flex: none; display: grid; grid-template-columns: none; gap: 0; place-items: center; border-radius: 50%; color: inherit; }
 .pb .pil { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px;
   background: var(--alat); color: var(--di-alat); font-family: var(--judul); font-size: 13px; white-space: nowrap; }
 .pb .pil.garis { background: none; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--redup); }
@@ -40,6 +40,8 @@ body:has(.pb) .page-in { animation: none; transform: none; }
 .pb .kepala-bab h1 { font-size: clamp(28px, 7.4vw, 44px); line-height: 1.16; }
 .pb article { font-size: var(--ukuran); line-height: var(--spasi); }
 .pb .hal h2 { font-size: 1.32em; line-height: 1.28; margin: 0 0 .7em; }
+.pb .hal .sub { margin-top: 1.7em; }
+.pb .pembuka { margin: -18px auto 34px; max-width: 24em; text-align: center; text-wrap: balance; font-style: italic; font-size: 1.12em; line-height: 1.45; color: var(--redup); }
 .pb .blok { position: relative; transition: opacity .35s, filter .35s; }
 .pb .blok > p { margin: 0 0 .85em; text-align: var(--rata); hyphens: auto; overflow-wrap: break-word; }
 .pb .awal::first-letter { font-family: var(--judul); font-size: 3.35em; line-height: .78; float: left; padding: .07em .08em 0 0; }
@@ -57,6 +59,7 @@ body:has(.pb) .page-in { animation: none; transform: none; }
 
 .pb blockquote { margin: 1.3em 0; }
 .pb blockquote p { margin: 0; font-family: var(--judul); font-style: italic; font-size: 1.22em; line-height: 1.45; text-wrap: pretty; }
+.pb blockquote .arti { margin-top: .6em; font-family: inherit; font-style: normal; font-size: 1em; }
 .pb blockquote footer { margin-top: .7em; font-size: max(.8em, 14px); color: var(--redup); }
 .pb figure { margin: 0 -14px 34px; }
 .pb figure img { border-radius: 18px; width: 100%; height: auto; max-height: 78dvh; object-fit: cover; object-position: 50% 25%; }

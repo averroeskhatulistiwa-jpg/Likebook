@@ -22,12 +22,20 @@ const penggal = (teks: string) =>
   teks.replace(/(?<![\p{L}])[a-z]{7,}(?![\p{L}])/gu, (kata) =>
     kata.replace(SUKU, (suku, _s, di: number) => (di + suku.length < 3 || kata.length - di - suku.length < 3 ? suku : `${suku}\u00AD`)));
 
-function Teks({ id, isi }: { id: string; isi: string }) {
+/** Tebalkan atau miringkan potongan kalimat yang ditandai di naskah. */
+function hias(teks: string, tebal: string[] = [], miring: string[] = []) {
+  const tanda = [...tebal, ...miring];
+  if (!tanda.length) return penggal(teks);
+  const pola = new RegExp(`(?<!\\p{L})(${tanda.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?!\\p{L})`, "u");
+  return teks.split(pola).map((x, i) => (i % 2 ? (tebal.includes(x) ? <b key={i}>{penggal(x)}</b> : <em key={i}>{penggal(x)}</em>) : penggal(x)));
+}
+
+function Teks({ id, isi, tebal, miring }: { id: string; isi: string; tebal?: string[]; miring?: string[] }) {
   // Pembuka seperti "ILUSTRASI:" ditebalkan supaya mudah dicari mata.
   const kepala = isi.match(/^([A-Z]{3,}):\s/)?.[1] ?? "";
   return kalimat(isi).map((k, j) => (
     <span key={j} data-k={`${id}:${j}`}>
-      {j === 0 && kepala ? <><b>{kepala[0] + kepala.slice(1).toLowerCase()}:</b>{penggal(k.slice(kepala.length + 1))}</> : penggal(k)}
+      {j === 0 && kepala ? <><b>{kepala[0] + kepala.slice(1).toLowerCase()}:</b>{penggal(k.slice(kepala.length + 1))}</> : hias(k, tebal, miring)}
     </span>
   ));
 }
@@ -40,12 +48,12 @@ function TombolTitik({ id, n, isi, alat }: { id: string; n: number; isi: string;
   );
 }
 
-function Paragraf({ id, n, isi, awal, alat }: { id: string; n: number; isi: string; awal?: boolean; alat: Alat }) {
+function Paragraf({ id, n, b, awal, alat }: { id: string; n: number; b: Extract<Blok, { t: "p" }>; awal?: boolean; alat: Alat }) {
   return (
     <div className="blok" data-id={id} data-n={n}>
-      <TombolTitik id={id} n={n} isi={isi} alat={alat} />
+      <TombolTitik id={id} n={n} isi={b.isi} alat={alat} />
       <p className={awal ? "awal" : undefined}>
-        <Teks id={id} isi={isi} />
+        <Teks id={id} isi={b.isi} tebal={b.tebal} miring={b.miring} />
       </p>
     </div>
   );
@@ -63,12 +71,18 @@ function Gambar({ foto }: { foto: Foto }) {
 function IsiBlok({ b, id, hal, awal, buku, alat }: { b: Blok; id: string; hal: Halaman; awal: boolean; buku: Buku; alat: Alat }) {
   switch (b.t) {
     case "p":
-      return <Paragraf id={id} n={hal.n} isi={b.isi} awal={awal} alat={alat} />;
+      return <Paragraf id={id} n={hal.n} b={b} awal={awal} alat={alat} />;
+    case "sub":
+      return <h2 className="blok sub" data-id={id} data-n={hal.n} data-k={`${id}:0`}>{b.isi}</h2>;
     case "kutip":
       return (
         <div className="blok" data-id={id} data-n={hal.n}>
           <TombolTitik id={id} n={hal.n} isi={b.isi} alat={alat} />
-          <blockquote><p lang="en" data-k={`${id}:0`}>{b.isi}</p><footer>{b.dari}</footer></blockquote>
+          <blockquote>
+            <p lang="en" data-k={`${id}:0`}>{b.isi}</p>
+            {b.arti && <p className="arti" data-k={`${id}:1`}>{b.arti}</p>}
+            <footer>{b.dari}</footer>
+          </blockquote>
         </div>
       );
     case "ol":
@@ -171,6 +185,7 @@ function SatuHalaman({ hal, buku, pertama, tanpaJudul, alat }: { hal: Halaman; b
   }
   return (
     <section className={`hal j-${hal.jenis.toLowerCase()}`} aria-label={`Halaman ${hal.n}`}>
+      {hal.pembuka && <p className="pembuka"><Teks id={`${hal.n}-b`} isi={hal.pembuka} /></p>}
       {hal.foto && <Gambar foto={hal.foto} />}
       {hal.jenis === "JA" ? <JedaAksi hal={hal} alat={alat} /> : (
         <>

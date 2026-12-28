@@ -1,0 +1,203 @@
+{
+ "id": "prolog",
+ "judul": "Dipecat dari Rumah Sendiri",
+ "menit": 4,
+ "isi": [
+  {
+   "n": 2,
+   "judul": "Dipecat dari Rumah Sendiri",
+   "jenis": "IL",
+   "pembuka": "Ia yang membangun rumah itu. Sekarang ia yang diminta keluar.",
+   "foto": {
+    "src": "/buku/vol01/one-infinite-loop.webp",
+    "w": 1200,
+    "h": 1683,
+    "ket": "Papan nama kampus Apple di One Infinite Loop, Cupertino",
+    "kredit": "Carol M. Highsmith / Library of Congress",
+    "lisensi": "Domain publik"
+   },
+   "blok": [
+    {
+     "t": "p",
+     "isi": "Jumat, 24 Mei 1985. Di sebuah ruang rapat di Cupertino, California, para pimpinan Apple duduk mengelilingi meja."
+    },
+    {
+     "t": "p",
+     "isi": "Salah satunya Steve Jobs. Usianya tiga puluh tahun. Sembilan tahun sebelumnya, ia mendirikan Apple bersama sahabatnya di rumah orang tuanya. Ia yang mengusulkan nama perusahaan itu. Ia pula yang mengajak banyak orang di ruangan ini bergabung."
+    },
+    {
+     "t": "p",
+     "isi": "Di ruangan yang sama ada John Sculley, direktur utama Apple. Dua tahun sebelumnya, Jobs sendirilah yang membujuk Sculley agar mau datang."
+    },
+    {
+     "t": "p",
+     "isi": "Hari itu keduanya sudah tidak bisa berjalan bersama. Sculley meminta setiap orang di ruangan itu menjawab satu pertanyaan: kalian mendukung siapa?",
+     "miring": [
+      "kalian mendukung siapa?"
+     ]
+    },
+    {
+     "t": "p",
+     "isi": "Satu per satu mereka berbicara. Hampir semuanya memilih Sculley."
+    },
+    {
+     "t": "p",
+     "isi": "Jobs keluar dari ruangan. Menurut penulis biografinya, Walter Isaacson, ia kembali ke kantornya, mengumpulkan beberapa orang yang masih setia kepadanya, lalu menangis."
+    },
+    {
+     "t": "p",
+     "isi": "Seminggu kemudian seluruh tugasnya dicabut. Beberapa bulan setelah itu ia pergi. Orang yang mendirikan Apple kini berdiri di luar Apple."
+    },
+    {
+     "t": "kutip",
+     "isi": "How can you get fired from a company you started?",
+     "arti": "Bagaimana bisa kamu dipecat dari perusahaan yang kamu dirikan sendiri?",
+     "dari": "Steve Jobs, pidato Stanford, 12 Juni 2005"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Cerita yang belum selesai",
+   "jenis": "IS",
+   "blok": [
+    {
+     "t": "p",
+     "isi": "Kalau kisahnya berhenti di sini, mungkin kamu tidak akan pernah mendengar nama Steve Jobs. Paling-paling ia menjadi catatan kecil: anak muda yang pernah kaya, lalu tersingkir."
+    },
+    {
+     "t": "p",
+     "isi": "Tetapi sebelas tahun kemudian sesuatu yang aneh terjadi. Apple, yang waktu itu hampir bangkrut, memanggilnya pulang. Dan orang yang pernah dibuang itu mengubah Apple menjadi salah satu perusahaan paling berharga di dunia."
+    },
+    {
+     "t": "p",
+     "isi": "Kok bisa? Mengapa seorang pendiri dibuang dari perusahaannya sendiri? Apa yang ia lakukan selama sebelas tahun di luar? Mengapa ia mau kembali? Dan apa yang bisa kita pelajari dari semua itu?"
+    },
+    {
+     "t": "p",
+     "isi": "Untuk menjawabnya, kita harus mundur jauh sekali. Ke masa ketika Steve Jobs belum punya apa-apa, bahkan belum punya nama."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Siapa sebenarnya orang ini?",
+   "jenis": "IS",
+   "blok": [
+    {
+     "t": "p",
+     "isi": "Steve Jobs lahir pada 24 Februari 1955 dan wafat pada 5 Oktober 2011. Ia mendirikan Apple bersama Steve Wozniak dan Ronald Wayne, membangun perusahaan komputer bernama NeXT, dan membesarkan Pixar, studio di balik film Toy Story. Penulis biografinya, Walter Isaacson, mencatat bahwa Jobs ikut merombak enam industri sekaligus: komputer pribadi, film animasi, musik, telepon seluler, komputer tablet, dan penerbitan digital.",
+     "miring": [
+      "Toy Story"
+     ]
+    },
+    {
+     "t": "p",
+     "isi": "Yang menarik, ia bukan insinyur paling jago di ruangan. Ia juga bukan pemrogram terbaik. Rangkaian elektronik Apple yang pertama adalah karya Wozniak, bukan karyanya. Kekuatan Jobs ada di tempat lain. Ia bisa melihat apa yang dibutuhkan manusia, sering kali sebelum manusia itu sendiri menyadarinya, lalu memaksa teknologi tunduk pada kebutuhan tersebut.",
+     "tebal": [
+      "ia bukan insinyur paling jago di ruangan"
+     ]
+    },
+    {
+     "t": "kutip",
+     "isi": "A lot of times, people don’t know what they want until you show it to them.",
+     "arti": "Sering kali orang tidak tahu apa yang mereka inginkan, sampai kamu menunjukkannya.",
+     "dari": "Steve Jobs, BusinessWeek, 25 Mei 1998"
+    },
+    {
+     "t": "p",
+     "isi": "Kemampuan semacam itu tidak turun dari langit. Ia tumbuh dari garasi seorang ayah, dari kelas yang dianggap tidak berguna, dari persahabatan, dari pertengkaran, dan dari sebuah kegagalan yang memalukan di depan umum. Itulah yang akan kita telusuri."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Buku ini bukan untuk memujanya",
+   "jenis": "IS",
+   "blok": [
+    {
+     "t": "p",
+     "isi": "Supaya jujur sejak awal, ada yang perlu kamu tahu. Steve Jobs bukan orang suci. Ia bisa sangat kasar kepada rekan kerjanya. Ia pernah menyembunyikan uang dari sahabatnya sendiri. Ia pernah menolak mengakui anak kandungnya. Kamu akan bertemu semua itu di halaman-halaman berikutnya, dan tidak akan kami sembunyikan."
+    },
+    {
+     "t": "p",
+     "isi": "Jadi, jangan baca buku ini untuk mencari pahlawan. Bacalah untuk mempelajari cara berpikir. Ambil yang berguna, tinggalkan yang merusak.",
+     "miring": [
+      "mempelajari cara berpikir"
+     ]
+    },
+    {
+     "t": "sub",
+     "isi": "Cara membaca buku ini"
+    },
+    {
+     "t": "p",
+     "isi": "Cerita di buku ini berjalan urut, dari masa kecil sampai hari terakhirnya. Ada empat bagian besar."
+    },
+    {
+     "t": "waktu",
+     "isi": [
+      [
+       "Tumbuh",
+       "Masa kecil, kuliah, dan perjalanan ke India."
+      ],
+      [
+       "Naik",
+       "Apple lahir di garasi, lalu sukses besar di usia muda."
+      ],
+      [
+       "Jatuh",
+       "Tersingkir dari Apple dan tahun-tahun yang sunyi."
+      ],
+      [
+       "Kembali",
+       "Menyelamatkan Apple, mencapai puncak, lalu berpamitan."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "isi": "Setiap bab memakai pola yang sama, yang kami sebut IIA."
+    },
+    {
+     "t": "p",
+     "isi": "Ilustrasi. Peristiwa nyata dari hidup Steve Jobs. Kamu melihat apa yang terjadi, di mana, dan siapa saja yang terlibat.",
+     "tebal": [
+      "Ilustrasi."
+     ]
+    },
+    {
+     "t": "p",
+     "isi": "Isi. Mengapa peristiwa itu penting, dan apa pelajarannya. Intinya dirangkum di akhir bab, di bagian Yang Perlu Kamu Ingat.",
+     "tebal": [
+      "Isi."
+     ],
+     "miring": [
+      "Yang Perlu Kamu Ingat"
+     ]
+    },
+    {
+     "t": "p",
+     "isi": "Aksi. Satu hal kecil yang bisa kamu coba sendiri, paling lama tiga puluh menit. Kalau sampai di sana, berhentilah sebentar dan kerjakan. Buku ini baru bekerja kalau kamu ikut bergerak.",
+     "tebal": [
+      "Aksi."
+     ]
+    },
+    {
+     "t": "p",
+     "isi": "Kutipan asli ditulis miring dalam bahasa Inggris, lengkap dengan terjemahan dan sumbernya. Kalimat yang dicetak tebal adalah gagasan yang layak kamu ingat.",
+     "tebal": [
+      "tebal"
+     ],
+     "miring": [
+      "miring"
+     ]
+    },
+    {
+     "t": "p",
+     "isi": "Siap? Kita mulai tiga puluh tahun sebelum rapat itu, dengan sebuah telepon di tengah malam."
+    }
+   ]
+  }
+ ]
+}
