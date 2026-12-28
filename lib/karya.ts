@@ -2,7 +2,7 @@
 // "buku" = volume e-book, "kilas" = bacaan gratis satu menit. Menambah volume baru: tambah satu isi di `bukuApp`.
 import { figures, portrait, type Figure } from "./figures";
 import { getProduct } from "./data";
-import { paragraf, type Potong } from "./suara";
+import { lamaPotong, paragraf, type Potong } from "./suara";
 
 export type FotoKarya = { src: string; ket: string; kredit: string; lisensi: string };
 export type Karya = {
@@ -22,7 +22,9 @@ export type Karya = {
   tautBaca: string;
 };
 /** Satu bab yang bisa diputar. `antre` kosong = masih terkunci. */
-export type Episode = { id: string; label: string; judul: string; gambar: string; antre: Potong[] };
+export type Episode = { id: string; label: string; judul: string; gambar: string; antre: Potong[]; detik?: number };
+/** Lama satu bab dalam detik: pasti kalau sudah direkam, perkiraan kalau memakai suara perangkat. */
+export const lamaEpisode = (e: Episode) => e.detik ?? e.antre.reduce((s, x) => s + lamaPotong(x), 0);
 
 const V1 = "/buku/vol01";
 const foto = (berkas: string, ket: string, kredit: string, lisensi: string): FotoKarya => ({ src: `${V1}/${berkas}.webp`, ket, kredit, lisensi });

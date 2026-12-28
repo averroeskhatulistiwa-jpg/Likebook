@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Ikon from "@/app/baca/Ikon";
 import { jam, menit } from "@/lib/dengar";
-import { lamaPotong } from "@/lib/suara";
+import { lamaEpisode } from "@/lib/karya";
 import { useDetik, usePemutar, type Tidur } from "./Pemutar";
 
 const LAJU = [0.85, 1, 1.25, 1.5];
@@ -101,7 +101,7 @@ function Penuh() {
             <Ikon nama="bulan" besar={16} /> {NAMA_TIDUR(p.tidur)}
           </button>
         </div>
-        {p.pesan ? <p className="pp-pesan" role="status">{p.pesan}</p> : !!p.baris.length && !p.direkam && <p className="pp-pesan">Sementara memakai suara perangkatmu.</p>}
+        {p.pesan ? <p className="pp-pesan" role="status">{p.pesan}</p> : !!p.baris.length && <p className="pp-pesan">{p.direkam ? "Suara narator dibuat dengan AI." : "Sementara memakai suara perangkatmu."}</p>}
       </div>
     </dialog>
   );
@@ -156,7 +156,7 @@ function DaftarBab() {
           <button type="button" aria-current={j === p.ke ? "true" : undefined} onClick={() => p.pindahBab(j)}>
             <img src={e.gambar} alt="" loading="lazy" />
             <span><small>{e.label}</small><b className="ys">{e.judul}</b></span>
-            {e.antre.length ? <small>{menit(e.antre.reduce((s, x) => s + lamaPotong(x), 0))}</small> : <Ikon nama="kunci" besar={18} />}
+            {e.antre.length ? <small>{menit(lamaEpisode(e))}</small> : <Ikon nama="kunci" besar={18} />}
           </button>
         </li>
       ))}

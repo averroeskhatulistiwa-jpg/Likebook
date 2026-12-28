@@ -4,11 +4,8 @@ import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import Ikon from "@/app/baca/Ikon";
 import { menit, useJejakDengar } from "@/lib/dengar";
-import { getKarya, type Episode, type Karya } from "@/lib/karya";
-import { lamaPotong } from "@/lib/suara";
+import { getKarya, lamaEpisode, type Episode, type Karya } from "@/lib/karya";
 import { usePemutar } from "./Pemutar";
-
-export const lama = (e: Episode) => e.antre.reduce((s, x) => s + lamaPotong(x), 0);
 
 function useEpisode(slug: string) {
   const { siapkan } = usePemutar();
@@ -29,8 +26,8 @@ export function PilPutar({ slug, judul }: { slug: string; judul: string }) {
   const j = useJejakDengar()[slug];
   const ini = p.karya?.slug === slug;
   const main = ini && p.status === "main";
-  const total = episode?.reduce((s, e) => s + lama(e), 0) ?? 0;
-  const lewat = j && episode ? episode.slice(0, j.ke).reduce((s, e) => s + lama(e), 0) + j.detik : 0;
+  const total = episode?.reduce((s, e) => s + lamaEpisode(e), 0) ?? 0;
+  const lewat = j && episode ? episode.slice(0, j.ke).reduce((s, e) => s + lamaEpisode(e), 0) + j.detik : 0;
   return (
     <button type="button" className="ap-pil" onClick={() => (ini && p.status !== "kunci" ? p.mainJeda() : p.putar(slug))} aria-label={`${main ? "Jeda" : "Dengar"} ${judul}`}>
       <Ikon nama={main ? "jeda" : "main"} besar={18} />
@@ -98,7 +95,7 @@ export function DaftarEpisode({ slug, judul, ringkas }: { slug: string; judul: s
           const isi = (
             <>
               <img src={e.gambar} alt="" loading="lazy" />
-              <span><b className="ys">{e.judul}</b><small>{e.label}{buka ? `, ${menit(lama(e))}` : ""}</small></span>
+              <span><b className="ys">{e.judul}</b><small>{e.label}{buka ? `, ${menit(lamaEpisode(e))}` : ""}</small></span>
               <Ikon nama={ini ? "jeda" : buka ? "main" : "kunci"} besar={buka ? 22 : 18} />
             </>
           );

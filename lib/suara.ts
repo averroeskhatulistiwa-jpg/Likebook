@@ -19,10 +19,13 @@ export function paragraf(id: string, teks: string): Potong[] {
 export function naskahSuara(bab: Bab): Potong[] {
   return bab.isi.flatMap((h) => {
     const p: Potong[] = [{ kunci: `${h.n}-j:0`, teks: h.judul, bahasa: "id", jeda: 600, judul: true }];
+    if (h.pembuka) p.push(...paragraf(`${h.n}-b`, h.pembuka));
     h.blok.forEach((b, i) => {
       const id = `${h.n}-${i}`;
       if (b.t === "p") p.push(...paragraf(id, b.isi));
-      if (b.t === "kutip") p.push({ kunci: `${id}:0`, teks: b.isi, bahasa: "en", jeda: 600 });
+      if (b.t === "sub") p.push({ kunci: `${id}:0`, teks: b.isi, bahasa: "id", jeda: 600, judul: true });
+      // Kutipan yang punya terjemahan dibacakan terjemahannya saja, sama seperti rekaman narator.
+      if (b.t === "kutip") p.push(b.arti ? { kunci: `${id}:1`, teks: b.arti, bahasa: "id", jeda: 600 } : { kunci: `${id}:0`, teks: b.isi, bahasa: "en", jeda: 600 });
       if (b.t === "ol") b.isi.forEach((k, j) => p.push({ kunci: `${id}:${j}`, teks: k, bahasa: "id", jeda: 400 }));
       if (b.t === "waktu") b.isi.forEach(([a, k], j) => p.push({ kunci: `${id}:${j}`, teks: `${a}. ${k}`, bahasa: "id", jeda: 400 }));
     });

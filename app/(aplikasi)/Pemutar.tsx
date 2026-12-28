@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ambilBuku, bukuTersimpan } from "@/lib/baca";
 import { catatDengar, jejakDengar } from "@/lib/dengar";
 import { episodeKilas, gambarBab, getKarya, type Episode, type Karya } from "@/lib/karya";
-import { rekaman, type Waktu } from "@/lib/rekaman";
+import { ambilWaktu, cariKalimat, rekaman } from "@/lib/rekaman";
 import { daftarSuara, lamaPotong, naskahSuara, pilihSuara, type Potong } from "@/lib/suara";
 
 /** kunci = bab berikutnya belum terbuka, tamat = semua bab sudah selesai. */
@@ -53,10 +53,11 @@ export const useDetik = () => useContext(KonteksDetik);
 async function muatEpisode(k: Karya): Promise<Episode[]> {
   if (k.jenis === "kilas") return episodeKilas(k.slug);
   const buku = (!navigator.onLine && (await bukuTersimpan(k.slug).catch(() => null))) || (await ambilBuku(k.slug));
-  return buku.bab.map((b) => ({ id: b.id, label: b.label, judul: b.judul, gambar: gambarBab(k.slug, b.id), antre: naskahSuara(b) }));
+  return buku.bab.map((b) => {
+    const r = rekaman[k.slug]?.[b.id];
+    return { id: b.id, label: b.label, judul: b.judul, gambar: gambarBab(k.slug, b.id), antre: naskahSuara(b), detik: r?.detik };
+  });
 }
-
-const cariKalimat = (mulai: number[], detik: number) => Math.max(0, mulai.findLastIndex((m) => m <= detik + 0.05));
 
 export function PemutarProvider({ children }: { children: ReactNode }) {
   const [k, setK] = useState<Keadaan>(awal);
@@ -75,7 +76,6 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
   const mulaiUcap = useRef(0);
   const audio = useRef<HTMLAudioElement | null>(null);
   const simpanan = useRef(new Map<string, Promise<Episode[]>>());
-  const waktuRekaman = useRef(new Map<string, Waktu>());
 
   const ubah = useCallback((isi: Partial<Keadaan>) => { kini.current = { ...kini.current, ...isi }; setK(kini.current); }, []);
   const keDetik = useCallback((d: number) => { posisi.current = d; setDetik(d); }, []);
@@ -141,7 +141,12 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
     const aman = Math.max(0, Math.min(d, total - 0.5));
     if (!direkam) { void ucapkan(cariKalimat(mulai, aman)); return; }
     const a = audio.current!;
+    if (a.error) a.load(); // tadi gagal dimuat, coba lagi
     a.currentTime = aman;
+    if (a.readyState < 1) { // berkas belum terbaca: pastikan posisinya tetap benar setelah siap
+      const nomor = giliran.current;
+      a.addEventListener("loadedmetadata", () => { if (nomor === giliran.current && Math.abs(a.currentTime - aman) > 1) a.currentTime = aman; }, { once: true });
+    }
     a.playbackRate = lajuRef.current;
     a.play().then(() => ubah({ status: "main" }), () => ubah({ status: "jeda" }));
   }, [ubah, ucapkan]);
@@ -159,12 +164,7 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
     let total = 0;
     if (rek) {
       try {
-        let w = waktuRekaman.current.get(rek.waktu);
-        if (!w) {
-          const r = await fetch(rek.waktu);
-          if (!r.ok) throw new Error(rek.waktu);
-          waktuRekaman.current.set(rek.waktu, (w = (await r.json()) as Waktu));
-        }
+        const w = await ambilWaktu(rek);
         if (nomor !== giliran.current) return;
         baris = w.kalimat.map(([, teks], j) => ({ kunci: `r:${j}`, teks, bahasa: "id" }));
         mulai = w.kalimat.map(([m]) => m);
@@ -202,6 +202,7 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
   const putar = useCallback(async (slug: string, ke?: number) => {
     // Safari hanya mengizinkan suara yang dimulai langsung dari ketukan, jadi dibuka dulu dengan ucapan kosong.
     window.speechSynthesis?.speak(new SpeechSynthesisUtterance(""));
+    if (!audio.current!.src) audio.current!.load(); // sama, untuk rekaman
     const karya = getKarya(slug)!;
     diamkan();
     const nomor = giliran.current;
@@ -213,7 +214,10 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
       const episode = await siapkan(slug);
       if (nomor !== giliran.current) return;
       const jejak = jejakDengar()[slug];
-      const lanjut = !!jejak && jejak.detik < jejak.total - 3 && !!episode[jejak.ke]?.antre.length && (ke === undefined || ke === jejak.ke);
+      const bab = jejak && episode[jejak.ke];
+      // Jejak dari suara perangkat tidak cocok dengan waktu rekaman, jadi bab itu diputar dari awal.
+      const cocok = !bab?.detik || Math.abs(jejak.total - bab.detik) < 2;
+      const lanjut = !!bab?.antre.length && cocok && jejak.detik < jejak.total - 3 && (ke === undefined || ke === jejak.ke);
       ubah({ episode });
       await bukaBab(lanjut ? jejak.ke : ke ?? 0, lanjut ? jejak.detik : 0);
     } catch (e) {
@@ -273,12 +277,18 @@ export function PemutarProvider({ children }: { children: ReactNode }) {
     const jeda = () => { if (kini.current.direkam && kini.current.status === "main" && !a.ended) ubah({ status: "jeda" }); };
     a.addEventListener("timeupdate", waktu);
     a.addEventListener("ended", selesai);
+    const gagal = () => {
+      if (!kini.current.direkam) return;
+      ubah({ status: "jeda" });
+      setPesan("Rekaman belum bisa dimuat. Cek internetmu lalu coba lagi.");
+    };
     a.addEventListener("pause", jeda); // misalnya ada telepon masuk
+    a.addEventListener("error", gagal);
     return () => {
       giliran.current++;
       window.speechSynthesis?.cancel();
       a.pause();
-      a.removeEventListener("timeupdate", waktu); a.removeEventListener("ended", selesai); a.removeEventListener("pause", jeda);
+      a.removeEventListener("timeupdate", waktu); a.removeEventListener("ended", selesai); a.removeEventListener("pause", jeda); a.removeEventListener("error", gagal);
     };
   }, [catat, keDetik, ubah]);
 

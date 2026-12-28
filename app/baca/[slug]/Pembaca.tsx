@@ -114,7 +114,7 @@ export default function Pembaca({ slug, judul, sampul }: { slug: string; judul: 
 
   // ---- Mode Dengar ----
   const dengar = useDengar({
-    bab, laju: selera.laju,
+    slug, bab, laju: selera.laju,
     mulaiDari: useCallback(() => blokKini.current, []),
     babHabis: () => {
       if (!buku || ke === null || !buku.bab[ke + 1]?.isi.length) return false;
@@ -151,6 +151,7 @@ export default function Pembaca({ slug, judul, sampul }: { slug: string; judul: 
     if (baru) setBuku(baru);
   }
 
+  const suaraNarator = dengar.direkam && dengar.status !== "mati"; // pendengar harus tahu suaranya buatan AI
   const tersimpan = !!unduhan.info && (unduhan.info.lengkap || !buku?.lengkap);
   const sisa = bab ? Math.max(1, Math.ceil(bab.menit * (1 - persenBab / 100))) : 0;
   const gaya = { "--ukuran": `${selera.ukuran}px`, "--spasi": selera.spasi, "--rata": selera.rata ? "justify" : "start" } as React.CSSProperties;
@@ -159,7 +160,7 @@ export default function Pembaca({ slug, judul, sampul }: { slug: string; judul: 
     <div className="pb" data-tema={selera.tema} data-fokus={selera.fokus && dengar.status === "mati" ? "" : undefined} data-suara={dengar.status === "mati" ? undefined : ""} style={gaya}>
       <div className="atas">
         <Link href="/perpustakaan" className="bulat" aria-label="Kembali ke rak buku"><Ikon nama="kembali" /></Link>
-        <span className="di-mana">{bab ? `${bab.label}${online ? "" : " · Offline"}` : judul}</span>
+        <span className="di-mana">{bab ? `${bab.label}${suaraNarator ? " · Suara narator AI" : online ? "" : " · Offline"}` : judul}</span>
         <button type="button" className="bulat" onClick={unduh} disabled={unduhan.persen !== null || tersimpan || !online || !buku}
           aria-label={tersimpan ? "Tersimpan untuk dibaca offline" : "Unduh untuk dibaca offline"}>
           {unduhan.persen !== null ? <Cincin persen={unduhan.persen} /> : <Ikon nama={tersimpan ? "cek" : "unduh"} />}
